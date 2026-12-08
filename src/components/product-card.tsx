@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { formatFCFA, type Product } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { trackAddToCart } from "@/lib/analytics";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
+import { burstStars } from "@/lib/festive";
 
 const FALLBACK_IMAGE =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23F5F0E8'/><text x='50%25' y='50%25' font-family='serif' font-size='28' fill='%236B2FA0' text-anchor='middle' dominant-baseline='middle'>Al Kareem</text></svg>";
@@ -26,9 +27,10 @@ export function ProductCard({
       ? Math.round((1 - product.price / product.oldPrice) * 100)
       : 0;
 
-  const add = () => {
+  const add = (e: MouseEvent<HTMLButtonElement>) => {
     if (!product.inStock) return;
     addItem(product);
+    burstStars(e.currentTarget);
     trackAddToCart(product);
     toast.success(`${product.name} ajouté au panier`, {
       action: { label: "Voir le panier", onClick: () => (window.location.href = "/panier") },
@@ -40,7 +42,7 @@ export function ProductCard({
       <Link
         to="/parfum/$slug"
         params={{ slug: product.slug }}
-        className="relative block aspect-square overflow-hidden rounded-xl bg-secondary"
+        className="festive-sheen relative block aspect-square overflow-hidden rounded-xl bg-secondary"
       >
         <img
           src={imgSrc}

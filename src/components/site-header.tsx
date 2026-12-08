@@ -4,6 +4,7 @@ import { ShoppingBag, Menu, Search, MessageCircle, ChevronRight } from "lucide-r
 import { useRef, useState, type ReactNode } from "react";
 import { useCart } from "@/lib/cart";
 import { fetchCategories, whatsappLink } from "@/lib/products";
+import { TwinkleStars } from "@/components/festive";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 export const GENRES = [
@@ -30,8 +31,9 @@ const NAV_LINK =
 
 function AnnouncementBar() {
   return (
-    <div className="bg-primary-deep text-[11.5px] text-primary-foreground/90 sm:text-[12.5px]">
-      <div className="mx-auto flex h-8 max-w-[1320px] items-center justify-center gap-3 px-4 sm:h-[38px] lg:justify-between lg:px-8">
+    <div className="relative overflow-hidden bg-primary-deep text-[11.5px] text-primary-foreground/90 sm:text-[12.5px]">
+      <TwinkleStars />
+      <div className="relative mx-auto flex h-8 max-w-[1320px] items-center justify-center gap-3 px-4 sm:h-[38px] lg:justify-between lg:px-8">
         <span className="hidden lg:inline">Livraison au Bénin &amp; dans la sous-région</span>
         <span className="flex items-center gap-2 font-medium">
           <span>Paiement à la livraison</span>
