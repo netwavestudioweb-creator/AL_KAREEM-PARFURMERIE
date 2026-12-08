@@ -248,3 +248,81 @@
     box-shadow: 0 0 0 6px rgba(37, 211, 102, 0);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Fêtes (1er déc. → 6 janv., voir src/lib/festive.ts)                */
+/* ------------------------------------------------------------------ */
+.festive-flake {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  animation-name: festive-snow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes festive-snow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--drift, 0px), 320px, 0);
+  }
+  to {
+    transform: translate3d(0, 640px, 0);
+  }
+}
+.festive-star {
+  position: absolute;
+  line-height: 1;
+  color: var(--color-gold, #e9c46a);
+  text-shadow: 0 0 6px rgba(233, 196, 106, 0.85);
+  transform: translate(-50%, -50%);
+  animation: festive-twinkle 2.8s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+@keyframes festive-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+/* Reflet doré qui traverse la photo d'un parfum au survol (ou au toucher). */
+[data-festive] .festive-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(244, 217, 139, 0.55) 48%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(244, 217, 139, 0.55) 52%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+}
+[data-festive] .festive-sheen:hover::after,
+[data-festive] .festive-sheen:focus-visible::after {
+  animation: festive-sheen 0.9s ease-out;
+}
+@keyframes festive-sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-flake,
+  .festive-star,
+  [data-festive] .festive-sheen::after {
+    display: none;
+  }
+}

@@ -10,7 +10,8 @@ import {
   whatsappLink,
 } from "@/lib/products";
 import { useCart } from "@/lib/cart";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { burstStars } from "@/lib/festive";
 import { trackProductView, trackAddToCart, trackWhatsAppClick } from "@/lib/analytics";
 import {
   ChevronDown,
@@ -242,9 +243,10 @@ function ProductPage() {
     : `Bonjour Al Kareem, quand le parfum ${product.name} sera-t-il à nouveau disponible ?`;
   const isLongDescription = product.description.length > LONG_DESCRIPTION;
 
-  const addToCart = () => {
+  const addToCart = (e: MouseEvent<HTMLButtonElement>) => {
     if (!product.inStock) return;
     addItem(product, qty);
+    burstStars(e.currentTarget);
     trackAddToCart(product, qty);
     toast.success(`${product.name} ajouté au panier`, {
       action: { label: "Voir le panier", onClick: () => (window.location.href = "/panier") },
