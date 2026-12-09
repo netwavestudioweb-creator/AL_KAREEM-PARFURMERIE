@@ -311,8 +311,14 @@ export function formatVolume(v: string | null): string | null {
 
 /** Le genre n'est pas une colonne en base : on le déduit du nom, de la description et de la catégorie. */
 export function matchesGenre(p: Product, genre: Genre): boolean {
-  return searchableText(p).includes(genre);
+  const text = searchableText(p);
+  if (genre === "unisexe") return UNISEX_PATTERN.test(text);
+  return text.includes(genre);
 }
+
+/** « unisexe », « mixte », ou décrit « pour homme et femme » (ordre et liaison libres). */
+const UNISEX_PATTERN =
+  /\bunisexe?\b|\bmixte\b|\bhommes? (?:et|&|ou) (?:les )?femmes?\b|\bfemmes? (?:et|&|ou) (?:les )?hommes?\b/;
 
 /** Familles olfactives du quiz, reconnues par mots-clés dans la fiche produit. */
 export const SCENT_FAMILIES = {
