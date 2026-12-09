@@ -7,8 +7,8 @@ import { whatsappLink } from "@/lib/products";
 export function SiteFooter() {
   return (
     <footer className="bg-[#2A1838] text-[#D9CFE2] mt-16 pb-[max(2rem,env(safe-area-inset-bottom,0px))]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid gap-10 md:grid-cols-4">
-        <div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-2 gap-x-6 gap-y-9 [grid-template-areas:'brand_brand'_'shop_info'_'brands_contact'_'guides_guides'] md:grid-cols-4 md:gap-x-10 md:gap-y-8 md:[grid-template-areas:'brand_shop_guides_info'_'brand_brands_guides_contact']">
+        <div className="[grid-area:brand]">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center shadow-soft overflow-hidden shrink-0">
               <img
@@ -30,7 +30,7 @@ export function SiteFooter() {
             Bénin et dans la sous-région.
           </p>
         </div>
-        <div>
+        <div className="[grid-area:shop]">
           <div className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-80">
             Boutique
           </div>
@@ -61,7 +61,9 @@ export function SiteFooter() {
               </Link>
             </li>
           </ul>
-          <div className="mb-3 mt-6 text-sm font-semibold uppercase tracking-wider opacity-80">
+        </div>
+        <div className="[grid-area:brands]">
+          <div className="mb-4 text-sm font-semibold uppercase tracking-wider opacity-80">
             Nos marques
           </div>
           <ul className="space-y-2 text-sm opacity-90">
@@ -73,7 +75,9 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <div className="mb-3 mt-6 text-sm font-semibold uppercase tracking-wider opacity-80">
+        </div>
+        <div className="[grid-area:guides]">
+          <div className="mb-4 text-sm font-semibold uppercase tracking-wider opacity-80">
             <Link to="/conseils">Conseils parfum</Link>
           </div>
           <ul className="space-y-2 text-sm opacity-90">
@@ -86,7 +90,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="[grid-area:contact]">
           <div className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-80">
             Contact
           </div>
@@ -114,12 +118,13 @@ export function SiteFooter() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2"
               >
-                <Instagram className="h-4 w-4" /> @khadisidibehassan
+                <Instagram className="h-4 w-4 shrink-0" />{" "}
+                <span className="break-all">@khadisidibehassan</span>
               </a>
             </li>
           </ul>
         </div>
-        <div>
+        <div className="[grid-area:info]">
           <div className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-80">
             Informations
           </div>
