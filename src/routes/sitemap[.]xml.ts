@@ -34,8 +34,11 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const url = process.env.SUPABASE_URL;
-        const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+        // Même base que le site (variables VITE_ en priorité) : sinon le plan du site peut lire
+        // une autre base que celle affichée aux clients et oublier les parfums récents.
+        const url = import.meta.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
+        const key =
+          import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
         let productPaths: { path: string; lastmod?: string }[] = [];
         if (url && key) {
           try {
