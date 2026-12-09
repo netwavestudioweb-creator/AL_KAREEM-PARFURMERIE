@@ -342,7 +342,10 @@ export function SelectionGrid({ products }: { products: Product[] }) {
 
   const tabs: { id: GenreTab; label: string }[] = [
     { id: "tous", label: "Tous" },
-    ...GENRES.map((g) => ({ id: g.genre, label: g.label })),
+    // Un onglet sans aucun parfum afficherait une grille vide : on ne le propose pas.
+    ...GENRES.filter((g) => showcaseable(products).some((p) => matchesGenre(p, g.genre))).map(
+      (g) => ({ id: g.genre, label: g.label }),
+    ),
   ];
 
   return (
@@ -676,7 +679,7 @@ export function TrustSection() {
               src={p.src}
               alt={p.alt}
               loading="lazy"
-              className="aspect-square w-full rounded-xl object-cover lg:aspect-[3/4] lg:rounded-[14px]"
+              className="aspect-[3/4] w-full rounded-xl bg-secondary object-contain lg:rounded-[14px]"
             />
           ))}
         </div>

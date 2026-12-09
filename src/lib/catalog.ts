@@ -198,7 +198,7 @@ export async function fetchLiveProducts(ids: string[]): Promise<Map<string, Live
       {
         id: p.id,
         name: p.name,
-        volume: p.volume,
+        volume: formatVolume(p.volume),
         price: computePricing(p).price,
         inStock: p.in_stock,
       },
@@ -221,7 +221,7 @@ export function toProduct(p: DbProduct, categoriesById: Map<string, Category>): 
     oldPrice: promoActive ? p.price_fcfa : undefined,
     promo: promoActive,
     description: p.description,
-    volume: p.volume,
+    volume: formatVolume(p.volume),
     inStock: p.in_stock,
     images: optimizedImages,
     largeImages: rawImages.map((img) => getOptimizedImageUrl(img, 900, 900, 80)),
@@ -297,6 +297,16 @@ export function normalizeSearch(s: string): string {
 
 function searchableText(p: Product): string {
   return normalizeSearch(`${p.name} ${p.description} ${p.category}`);
+}
+
+/** Affichage homogène des contenances saisies à la main : « 100ML », « 100 ml » → « 100 ml ». */
+export function formatVolume(v: string | null): string | null {
+  const t = v?.trim();
+  if (!t) return null;
+  return t.replace(
+    /(\d)\s*(ml|cl|l|g)\b/gi,
+    (_m, d: string, u: string) => `${d} ${u.toLowerCase()}`,
+  );
 }
 
 /** Le genre n'est pas une colonne en base : on le déduit du nom, de la description et de la catégorie. */

@@ -171,7 +171,6 @@ function HomePage() {
       <TrustSection />
       <HomeFaq />
       <WhatsAppBand />
-      <div className="h-12 lg:h-20" />
     </SiteLayout>
   );
 }
