@@ -235,7 +235,7 @@ function ContactPage() {
                     maxLength={120}
                     value={form.contact}
                     onChange={(e) => setForm({ ...form, contact: e.target.value })}
-                    placeholder="01 61 88 89 87 ou vous@exemple.com"
+                    placeholder="01 97 12 34 56 ou vous@exemple.com"
                     className={INPUT}
                   />
                 </label>

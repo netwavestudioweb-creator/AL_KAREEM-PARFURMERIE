@@ -140,7 +140,7 @@ function CartPage() {
     if (!phone) {
       toast.error(
         form.pays === "229"
-          ? "Numéro invalide. Exemple : 01 61 88 89 87."
+          ? "Numéro invalide. Exemple : 01 97 12 34 56."
           : "Numéro invalide. Vérifiez l'indicatif et le numéro.",
       );
       return;
@@ -482,7 +482,7 @@ function CartPage() {
                       autoComplete="tel-national"
                       maxLength={20}
                       placeholder={
-                        form.pays === "229" ? "01 61 88 89 87" : "Numéro sans l'indicatif"
+                        form.pays === "229" ? "Ex : 01 97 12 34 56" : "Numéro sans l'indicatif"
                       }
                       value={form.tel}
                       onChange={(e) => setForm({ ...form, tel: e.target.value })}

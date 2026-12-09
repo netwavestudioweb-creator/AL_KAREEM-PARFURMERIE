@@ -4,7 +4,8 @@ import { SlidersHorizontal, X } from "lucide-react";
 import { matchesGenre, type Category, type Genre, type Product } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { ProductSkeleton } from "./ProductSkeleton";
-import { GENRES } from "./site-header";
+import { CONSEIL_MESSAGE, GENRES } from "./site-header";
+import { whatsappLink } from "@/lib/products";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 const PAGE_SIZE = 24;
@@ -215,7 +216,32 @@ export function ShopListing({
           ) : filtered.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border px-6 py-16 text-center">
               <p className="font-serif text-2xl text-primary-deep">Aucun parfum ne correspond.</p>
-              <p className="mt-2 text-sm text-muted-foreground">Essayez d'enlever un filtre.</p>
+              {activeCount > 0 || extraChip ? (
+                <p className="mt-2 text-sm text-muted-foreground">Essayez d'enlever un filtre.</p>
+              ) : (
+                <>
+                  <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+                    Ce rayon est en cours de réassort. Parcourez toute la boutique ou demandez-nous
+                    conseil : nous trouvons le parfum qu'il vous faut.
+                  </p>
+                  <div className="mt-5 flex flex-wrap justify-center gap-3">
+                    <Link
+                      to="/boutique"
+                      className="inline-flex h-11 items-center rounded-full bg-primary-deep px-6 text-sm font-semibold text-primary-foreground hover:bg-primary"
+                    >
+                      Voir toute la boutique
+                    </Link>
+                    <a
+                      href={whatsappLink(CONSEIL_MESSAGE)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center rounded-full border border-whatsapp px-6 text-sm font-semibold text-[oklch(0.42_0.11_150)] hover:bg-whatsapp/5"
+                    >
+                      Demander conseil sur WhatsApp
+                    </a>
+                  </div>
+                </>
+              )}
               {(activeCount > 0 || extraChip) && (
                 <button
                   type="button"
