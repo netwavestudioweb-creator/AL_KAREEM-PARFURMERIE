@@ -311,6 +311,131 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
+    slug: "offrir-parfum-benin-depuis-etranger",
+    title: "Offrir un parfum au Bénin depuis l'étranger",
+    h1: "Offrir un parfum à un proche au Bénin quand on vit à l'étranger",
+    description:
+      "Vous vivez en France, au Canada, aux États-Unis ou ailleurs ? Offrez un parfum authentique à un proche au Bénin : commande sur WhatsApp, livraison à Cotonou et dans tout le Bénin, sans frais d'envoi international ni douane.",
+    keywords: [
+      "envoyer parfum bénin depuis la france",
+      "offrir cadeau bénin depuis l'étranger",
+      "cadeau diaspora bénin",
+      "livraison cadeau cotonou",
+      "parfum cotonou diaspora",
+    ],
+    updated: "2026-12-10",
+    intro:
+      "Envoyer un parfum depuis l'Europe ou l'Amérique coûte cher, prend du temps, et beaucoup de transporteurs refusent les parfums (ils contiennent de l'alcool). La solution la plus simple : commander directement à Cotonou, et nous livrons votre proche.",
+    body: [
+      { type: "h2", text: "Comment ça marche" },
+      {
+        type: "ul",
+        items: [
+          "Choisissez le parfum sur le site, ou demandez-nous conseil sur WhatsApp (+229 01 61 88 89 87).",
+          "Donnez-nous le nom, le numéro et le quartier de la personne à qui vous l'offrez.",
+          "Nous convenons ensemble du paiement sur WhatsApp, puis nous livrons à Cotonou, Abomey-Calavi, Porto-Novo ou ailleurs au Bénin.",
+          "Vous recevez la confirmation de la livraison.",
+        ],
+      },
+      { type: "h2", text: "Pourquoi c'est plus sûr qu'un envoi international" },
+      {
+        type: "ul",
+        items: [
+          "Pas de frais d'envoi depuis l'étranger ni de frais de douane à la réception.",
+          "Pas de risque de colis bloqué : le parfum part de Cotonou.",
+          "Des parfums 100 % authentiques, vérifiés en boutique avant la livraison.",
+          "Un mot personnel peut accompagner le cadeau : dites-le-nous sur WhatsApp.",
+        ],
+      },
+      { type: "h2", text: "Pour quelles occasions" },
+      {
+        type: "p",
+        text: "Fêtes de fin d'année, anniversaire d'une mère ou d'une sœur, mariage, Tabaski, fête des mères, remerciements… Les coffrets cadeaux sont prêts à offrir.",
+      },
+    ],
+    links: [
+      { label: "Coffrets cadeaux", href: "/boutique/coffrets-cadeaux" },
+      { label: "Parfums femme", href: "/boutique/genre/femme" },
+      { label: "Parfums homme", href: "/boutique/genre/homme" },
+      { label: "Nous contacter", href: "/contact" },
+    ],
+    faq: [
+      {
+        q: "Je vis en France : puis-je offrir un parfum à ma mère à Cotonou ?",
+        a: "Oui. Vous commandez sur le site ou sur WhatsApp, nous convenons du paiement avec vous, et nous livrons votre mère à Cotonou ou ailleurs au Bénin.",
+      },
+      {
+        q: "Faut-il payer des frais de douane ?",
+        a: "Non : le parfum est livré depuis notre boutique de Cotonou, il n'y a ni envoi international ni douane.",
+      },
+      {
+        q: "Peut-on ajouter un petit mot au cadeau ?",
+        a: "Oui, envoyez-nous votre message sur WhatsApp, nous le joignons au colis.",
+      },
+    ],
+  },
+  {
+    slug: "livraison-parfum-afrique-de-l-ouest",
+    title: "Parfums livrés au Togo, Nigeria, Côte d'Ivoire…",
+    h1: "Livraison de parfums authentiques en Afrique de l'Ouest",
+    description:
+      "Al Kareem Parfumerie livre ses parfums authentiques depuis Cotonou au Bénin, au Togo, au Nigeria, au Niger, au Burkina Faso, en Côte d'Ivoire et au Ghana. Commande sur WhatsApp.",
+    keywords: [
+      "parfum original lomé",
+      "parfum authentique togo",
+      "parfum lattafa abidjan",
+      "parfumerie afrique de l'ouest",
+      "livraison parfum niamey ouagadougou",
+    ],
+    updated: "2026-12-10",
+    intro:
+      "Trouver un parfum original en Afrique de l'Ouest n'est pas toujours simple : sur les sites de petites annonces, beaucoup de flacons sont des copies. Depuis Cotonou, nous livrons des parfums authentiques dans toute la sous-région.",
+    body: [
+      { type: "h2", text: "Les pays où nous livrons" },
+      {
+        type: "ul",
+        items: [
+          "Bénin : Cotonou, Abomey-Calavi, Porto-Novo, Parakou et toutes les villes.",
+          "Togo (Lomé), Nigeria (Lagos), Niger (Niamey), Burkina Faso (Ouagadougou).",
+          "Côte d'Ivoire (Abidjan) et Ghana (Accra).",
+        ],
+      },
+      { type: "h2", text: "Comment commander depuis un autre pays" },
+      {
+        type: "p",
+        text: "Écrivez-nous sur WhatsApp (+229 01 61 88 89 87) avec le parfum souhaité et votre ville. Nous confirmons la disponibilité, le délai et les frais de livraison pour votre ville avant que vous validiez.",
+      },
+      { type: "h2", text: "Comment reconnaître un parfum original" },
+      {
+        type: "ul",
+        items: [
+          "Un prix anormalement bas est le premier signe d'une copie.",
+          "Le flacon, le bouchon et l'étui doivent être nets, sans fautes ni bavures.",
+          "Achetez chez un vendeur identifié, qui accepte le paiement à la réception.",
+        ],
+      },
+    ],
+    links: [
+      { label: "Toute la boutique", href: "/boutique" },
+      { label: "Parfums Lattafa", href: "/marques/lattafa" },
+      {
+        label: "Reconnaître un parfum original",
+        href: "/conseils/acheter-parfum-original-cotonou",
+      },
+      { label: "Nous contacter", href: "/contact" },
+    ],
+    faq: [
+      {
+        q: "Livrez-vous les parfums à Lomé ou Abidjan ?",
+        a: "Oui, nous livrons au Togo, en Côte d'Ivoire et dans toute la sous-région. Le délai et les frais sont confirmés sur WhatsApp selon votre ville.",
+      },
+      {
+        q: "Vos parfums Lattafa sont-ils originaux ?",
+        a: "Oui, tous nos parfums sont authentiques et vérifiés en boutique à Cotonou avant l'envoi.",
+      },
+    ],
+  },
+  {
     slug: "huile-parfumee-ou-eau-de-parfum",
     title: "Huile parfumée ou eau de parfum : que choisir ?",
     h1: "Huile parfumée ou eau de parfum : que choisir ?",
@@ -378,6 +503,10 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   {
     q: "Comment payer ma commande de parfum ?",
     a: "À la réception : en espèces, par MTN MoMo ou Moov Money. Le paiement par carte bancaire est aussi possible.",
+  },
+  {
+    q: "Je vis à l'étranger : puis-je offrir un parfum à un proche au Bénin ?",
+    a: "Oui. Commandez sur le site ou sur WhatsApp depuis la France, le Canada ou ailleurs : nous convenons du paiement avec vous et livrons votre proche à Cotonou ou partout au Bénin, sans frais d'envoi international ni douane.",
   },
   {
     q: "Quelles marques de parfum vendez-vous ?",

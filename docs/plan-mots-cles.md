@@ -113,3 +113,28 @@ Une page = un groupe de recherches. Les pages ne se concurrencent pas entre elle
   meilleure parfumerie cotonou, eau de parfum bénin.
 - Prochains articles possibles : « Parfum pas cher à Cotonou : bien acheter avec un petit budget »,
   « Les parfums Lattafa les plus demandés », « Quel parfum pour un mariage ? ».
+
+## 6. Décembre 2026 : diaspora, sous-région et fêtes
+
+Nouveaux publics visés (10/12/2026) :
+
+| Groupe de mots clés | Page |
+|---|---|
+| envoyer / offrir un parfum au Bénin depuis la France, le Canada… ; cadeau diaspora Bénin | `/conseils/offrir-parfum-benin-depuis-etranger` |
+| parfum original Lomé, parfum authentique Togo, Lattafa Abidjan, livraison parfum Niamey / Ouagadougou | `/conseils/livraison-parfum-afrique-de-l-ouest` |
+| cadeau Noël Cotonou, parfum cadeau Noël, cadeau fin d'année Bénin | `/conseils/cadeau-parfum-noel-fetes` |
+
+Constat de la recherche : pour la diaspora, l'envoi d'un parfum depuis l'Europe coûte cher
+(transporteurs express) et beaucoup refusent les parfums (marchandise dangereuse, alcool). Commander
+à Cotonou est l'argument clé. En Afrique de l'Ouest, la concurrence en ligne reste faible (Jumia,
+petites annonces avec beaucoup de copies) : l'authenticité est le message à marteler.
+
+Corrections techniques faites : marque du fabricant dans les données produit (au lieu du nom de la
+boutique), titre d'accueil adaptatif, vœux saisonniers.
+
+### Ce qui fera le plus monter le site (hors code, à faire par la boutique)
+1. **Fiche Google Business Profile** (Google Maps) : de loin le levier n°1 pour « parfumerie Cotonou ».
+2. **Avis Google** : demander un avis à chaque client livré (le lien `/avis` existe déjà pour le site).
+3. **Annuaires** : s'inscrire sur GoAfrica, Yelu, Pages Jaunes Bénin avec le lien du site.
+4. **Réseaux** : mettre le lien du site dans la bio Instagram, TikTok, Facebook et WhatsApp Business.
+5. **Search Console + Bing** : soumettre le sitemap et suivre les recherches réelles chaque mois.
