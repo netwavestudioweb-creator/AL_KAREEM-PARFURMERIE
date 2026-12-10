@@ -125,7 +125,7 @@ export function HomeHero({ productCount }: { productCount: number }) {
         <Snowfall />
         <div className="absolute inset-x-5 bottom-5 z-[2] flex flex-col gap-2.5 lg:relative lg:inset-auto lg:order-1 lg:justify-center lg:gap-5 lg:px-14 lg:py-16">
           <h1 className={`${EYEBROW} text-gold`}>Al Kareem Parfumerie · Cotonou</h1>
-          <p className="font-serif text-[38px] font-medium leading-none lg:text-[64px] lg:leading-[1.02]">
+          <p className="font-serif text-[clamp(26px,calc(12vw_-_9px),38px)] font-medium leading-none lg:text-[64px] lg:leading-[1.02]">
             Sublimez votre aura.
           </p>
           <p className="hidden max-w-[440px] text-base leading-relaxed text-[#E4DAEC] lg:block">

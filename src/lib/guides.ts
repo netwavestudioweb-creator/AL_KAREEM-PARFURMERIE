@@ -244,6 +244,73 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
+    slug: "cadeau-parfum-noel-fetes",
+    title: "Cadeau parfum pour Noël et les fêtes à Cotonou",
+    h1: "Quel parfum offrir pour Noël et les fêtes de fin d'année ?",
+    description:
+      "Idées de parfums à offrir pour Noël et le Nouvel An à Cotonou : pour elle, pour lui, coffrets prêts à offrir. Parfums authentiques, livrés au Bénin, payés à la réception.",
+    keywords: [
+      "cadeau noel cotonou",
+      "parfum cadeau noel",
+      "idée cadeau fin d'année bénin",
+      "cadeau nouvel an parfum",
+      "coffret parfum noel cotonou",
+    ],
+    updated: "2026-12-10",
+    intro:
+      "Pendant les fêtes, un parfum reste le cadeau qui fait le plus plaisir : il se porte tous les jours et rappelle celui qui l'a offert. Voici comment bien choisir, pour elle comme pour lui, et recevoir votre cadeau à temps.",
+    body: [
+      { type: "h2", text: "Pour elle" },
+      {
+        type: "ul",
+        items: [
+          "Elle aime la douceur : un parfum vanillé, musqué ou floral, idéal pour les soirées de fête.",
+          "Elle aime se faire remarquer : un oriental gourmand ou un oud adouci de rose.",
+          "Vous hésitez : un coffret ou une brume corporelle, à porter tous les jours.",
+        ],
+      },
+      { type: "h2", text: "Pour lui" },
+      {
+        type: "ul",
+        items: [
+          "Les classiques qui plaisent : boisés épicés, ambrés, oud (par exemple Khamrah ou Qaed al Fursan de Lattafa).",
+          "Pour un homme discret : un parfum frais ou aromatique, facile à porter sous la chaleur.",
+          "Pour le couple : un parfum unisexe que l'on partage.",
+        ],
+      },
+      { type: "h2", text: "Recevoir son cadeau à temps" },
+      {
+        type: "p",
+        text: "Commandez sur le site ou sur WhatsApp quelques jours avant la fête : nous confirmons la disponibilité, livrons à Cotonou, dans tout le Bénin et dans la sous-région, et vous payez à la réception. Un parfum n'est pas dans la liste ? Demandez-le, nous le faisons venir.",
+      },
+      { type: "h2", text: "Pourquoi offrir un parfum authentique" },
+      {
+        type: "p",
+        text: "Un parfum original tient plus longtemps et ne pique pas la peau. Tous nos flacons sont authentiques et vérifiés en boutique : votre cadeau fera l'effet attendu.",
+      },
+    ],
+    links: [
+      { label: "Coffrets cadeaux", href: "/boutique/coffrets-cadeaux" },
+      { label: "Parfums femme", href: "/boutique/genre/femme" },
+      { label: "Parfums homme", href: "/boutique/genre/homme" },
+      { label: "Parfums Lattafa", href: "/marques/lattafa" },
+    ],
+    faq: [
+      {
+        q: "Quel parfum offrir pour Noël à Cotonou ?",
+        a: "Pour une femme, un vanillé ou un musc doux ; pour un homme, un boisé épicé ou un oud. En cas de doute, un coffret ou un parfum unisexe. Nous conseillons gratuitement sur WhatsApp.",
+      },
+      {
+        q: "Pouvez-vous livrer un cadeau avant le 25 décembre ou le 31 décembre ?",
+        a: "Oui, commandez quelques jours avant : nous livrons à Cotonou, dans tout le Bénin et dans la sous-région, avec paiement à la réception.",
+      },
+      {
+        q: "Les parfums sont-ils originaux ?",
+        a: "Oui, tous nos parfums sont authentiques et vérifiés en boutique, à Cotonou.",
+      },
+    ],
+  },
+  {
     slug: "huile-parfumee-ou-eau-de-parfum",
     title: "Huile parfumée ou eau de parfum : que choisir ?",
     h1: "Huile parfumée ou eau de parfum : que choisir ?",
