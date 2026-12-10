@@ -5,6 +5,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { useCart } from "@/lib/cart";
 import { fetchCategories, whatsappLink } from "@/lib/products";
 import { SantaHat, TwinkleStars } from "@/components/festive";
+import { festiveGreeting } from "@/lib/festive";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 export const GENRES = [
@@ -30,18 +31,35 @@ const NAV_LINK =
   "whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:text-primary";
 
 function AnnouncementBar() {
+  const greeting = festiveGreeting();
   return (
     <div className="relative overflow-hidden bg-primary-deep text-[11.5px] text-primary-foreground/90 sm:text-[12.5px]">
       <TwinkleStars />
       <div className="relative mx-auto flex h-8 max-w-[1320px] items-center justify-center gap-3 px-4 sm:h-[38px] lg:justify-between lg:px-8">
         <span className="hidden lg:inline">Livraison au Bénin &amp; dans la sous-région</span>
-        <span className="flex items-center gap-2 font-medium">
-          <span>Paiement à la livraison</span>
-          <span aria-hidden className="text-gold">
-            ✦
+        {greeting ? (
+          <span className="flex items-center gap-2 text-center font-medium">
+            <span aria-hidden className="text-gold">
+              ✦
+            </span>
+            {/* Sur téléphone, version courte pour tenir sur une ligne. */}
+            <span className="whitespace-nowrap sm:hidden">
+              {greeting.replace("Al Kareem Parfumerie", "Al Kareem")}
+            </span>
+            <span className="hidden sm:inline">{greeting}</span>
+            <span aria-hidden className="text-gold">
+              ✦
+            </span>
           </span>
-          <span>100 % authentique</span>
-        </span>
+        ) : (
+          <span className="flex items-center gap-2 font-medium">
+            <span>Paiement à la livraison</span>
+            <span aria-hidden className="text-gold">
+              ✦
+            </span>
+            <span>100 % authentique</span>
+          </span>
+        )}
         <a
           href={whatsappLink(CONSEIL_MESSAGE)}
           target="_blank"

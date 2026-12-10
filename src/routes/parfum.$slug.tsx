@@ -27,6 +27,7 @@ import { toast } from "sonner";
 
 import { SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 import { jsonLd } from "@/lib/json-ld";
+import { brandOf } from "@/lib/brands";
 
 export const Route = createFileRoute("/parfum/$slug")({
   loader: async ({ params, context }) => {
@@ -100,10 +101,8 @@ export const Route = createFileRoute("/parfum/$slug")({
           image: p.images && p.images.length > 0 ? p.images : [share],
           description: p.description || desc,
           sku: p.id || params.slug,
-          brand: {
-            "@type": "Brand",
-            name: SITE_CONFIG.name,
-          },
+          // Marque du fabricant (Lattafa, Zara…) quand on la reconnaît ; jamais le nom de la boutique.
+          ...(brandOf(p) ? { brand: { "@type": "Brand", name: brandOf(p)!.name } } : {}),
           offers: {
             "@type": "Offer",
             url: url,

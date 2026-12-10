@@ -11,6 +11,14 @@ export function isFestiveSeason(date: Date = new Date()): boolean {
   return month === 11 || (month === 0 && date.getDate() <= 6);
 }
 
+/** Vœux du bandeau : fêtes de fin d'année en décembre, bonne année du 1er au 6 janvier. */
+export function festiveGreeting(date: Date = new Date()): string | null {
+  if (!isFestiveSeason(date)) return null;
+  return date.getMonth() === 11
+    ? "Al Kareem Parfumerie vous souhaite de très belles fêtes"
+    : `Al Kareem Parfumerie vous souhaite une bonne année ${date.getFullYear()}`;
+}
+
 function prefersReducedMotion(): boolean {
   return (
     typeof window !== "undefined" &&
