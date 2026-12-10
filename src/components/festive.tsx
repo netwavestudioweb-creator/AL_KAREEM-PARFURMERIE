@@ -3,7 +3,7 @@
  * reflet doré sur les cartes parfum. Décoratifs uniquement : aria-hidden, aucun clic intercepté.
  */
 import { useEffect, useState, type CSSProperties } from "react";
-import { useFestive } from "@/lib/festive";
+import { isFestiveSeason, useFestive } from "@/lib/festive";
 
 /** Active les reflets dorés (classe CSS `festive-sheen`) en marquant la page pendant les fêtes. */
 export function FestiveRoot() {
@@ -104,5 +104,39 @@ export function TwinkleStars() {
         </span>
       ))}
     </div>
+  );
+}
+
+/**
+ * Petit bonnet de Noël posé sur une lettre du logo, pendant les fêtes seulement.
+ * Image fixe : on l'affiche même si le visiteur a demandé moins d'animations.
+ */
+export function SantaHat({ className = "" }: { className?: string }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(isFestiveSeason()), []);
+  if (!on) return null;
+  return (
+    <svg aria-hidden viewBox="0 0 64 52" className={`pointer-events-none absolute ${className}`}>
+      {/* corps du bonnet */}
+      <path
+        d="M8 40 C14 22 26 8 44 6 C52 5 58 10 60 18 C56 14 50 13 46 16 C40 21 40 32 42 40 Z"
+        fill="#C8102E"
+      />
+      <path d="M44 6 C52 5 58 10 60 18 C56 14 50 13 46 16 C45 13 44 9 44 6 Z" fill="#9E0B23" />
+      {/* pompon */}
+      <circle cx="59" cy="19" r="5.5" fill="#FFFFFF" />
+      {/* bord en fourrure */}
+      <rect x="4" y="36" width="42" height="11" rx="5.5" fill="#FFFFFF" />
+      <rect
+        x="4"
+        y="36"
+        width="42"
+        height="11"
+        rx="5.5"
+        fill="none"
+        stroke="#E9E4DA"
+        strokeWidth="1"
+      />
+    </svg>
   );
 }
