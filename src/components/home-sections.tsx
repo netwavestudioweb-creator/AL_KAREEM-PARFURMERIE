@@ -28,6 +28,9 @@ import { CONSEIL_MESSAGE, GENRES } from "./site-header";
 import hero640 from "@/assets/perfume-woman-hero-640.webp";
 import hero960 from "@/assets/perfume-woman-hero-960.webp";
 import hero1376 from "@/assets/perfume-woman-hero-1376.webp";
+import festiveHero640 from "@/assets/festive-hero-640.webp";
+import festiveHero960 from "@/assets/festive-hero-960.webp";
+import festiveHero1376 from "@/assets/festive-hero-1376.webp";
 import boutiqueImg from "@/assets/boutique.webp";
 import femmeImg from "@/assets/product-femme.jpg";
 import hommeImg from "@/assets/product-homme.jpg";
@@ -36,6 +39,7 @@ import oudImg from "@/assets/product-oud.jpg";
 import citrusImg from "@/assets/product-citrus.jpg";
 import coffretImg from "@/assets/product-coffret.jpg";
 import { Snowfall } from "@/components/festive";
+import { isFestiveSeason } from "@/lib/festive";
 
 const CONTAINER = "mx-auto w-full max-w-[1320px] px-4 lg:px-8";
 const H2 = "font-serif text-[28px] font-medium leading-tight text-primary-deep lg:text-4xl";
@@ -91,18 +95,26 @@ export function CategoryChips() {
    la largeur affichée suit donc la hauteur, d'où des `sizes` fixes.
    React précharge seul cette image (fetchPriority="high") pendant le SSR. */
 const HERO_SRCSET = `${hero640} 640w, ${hero960} 960w, ${hero1376} 1376w`;
+/* Affiche des fêtes (1er décembre → 6 janvier) : même format, même poids. Choisie au rendu
+   serveur comme côté client, pour que l'image LCP soit la bonne dès le premier affichage. */
+const FESTIVE_HERO_SRCSET = `${festiveHero640} 640w, ${festiveHero960} 960w, ${festiveHero1376} 1376w`;
 const HERO_SIZES = "(min-width: 1024px) 830px, 540px";
 
 export function HomeHero({ productCount }: { productCount: number }) {
+  const festive = isFestiveSeason();
   return (
     <section className={`${CONTAINER} mt-1 lg:mt-6`}>
       <div className="relative grid overflow-hidden rounded-[18px] bg-[#2D1244] text-white lg:min-h-[460px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:rounded-[20px]">
         <div className="relative h-[300px] lg:order-2 lg:h-auto">
           <img
-            src={hero960}
-            srcSet={HERO_SRCSET}
+            src={festive ? festiveHero960 : hero960}
+            srcSet={festive ? FESTIVE_HERO_SRCSET : HERO_SRCSET}
             sizes={HERO_SIZES}
-            alt="Femme se parfumant — Al Kareem Parfumerie Cotonou"
+            alt={
+              festive
+                ? "Femme découvrant son parfum offert pour les fêtes — Al Kareem Parfumerie Cotonou"
+                : "Femme se parfumant — Al Kareem Parfumerie Cotonou"
+            }
             width={1376}
             height={768}
             fetchPriority="high"
