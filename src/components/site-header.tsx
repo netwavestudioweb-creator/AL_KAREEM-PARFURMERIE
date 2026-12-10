@@ -4,7 +4,7 @@ import { ShoppingBag, Menu, Search, MessageCircle, ChevronRight } from "lucide-r
 import { useRef, useState, type ReactNode } from "react";
 import { useCart } from "@/lib/cart";
 import { fetchCategories, whatsappLink } from "@/lib/products";
-import { TwinkleStars } from "@/components/festive";
+import { SantaHat, TwinkleStars } from "@/components/festive";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 export const GENRES = [
@@ -160,7 +160,11 @@ export function SiteHeader() {
               />
               <span className="leading-none">
                 <span className="block font-serif text-[23px] text-primary-deep lg:text-[28px]">
-                  Al Kareem
+                  <span className="relative inline-block">
+                    A
+                    <SantaHat className="-left-[0.1em] -top-[0.08em] h-[0.5em] w-[0.62em] -rotate-[18deg]" />
+                  </span>
+                  l Kareem
                 </span>
                 <span className="mt-1 hidden text-[9.5px] uppercase tracking-[0.32em] text-muted-foreground lg:block">
                   Parfumerie
