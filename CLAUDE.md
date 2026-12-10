@@ -28,7 +28,10 @@ npm run keepalive  # ping manuel des bases Supabase
   `src/routeTree.gen.ts` est généré : ne pas l'éditer à la main, le régénérer avec `vite build`.
 - `src/routes/admin/` : panneau admin (produits, catégories, commandes, messages, vitrine).
   `/admin/avis` redirige vers `/admin/vitrine#avis`.
-- `src/lib/` : logique métier (`catalog`, `cart`, `reviews`, `vitrine`, `json-ld`, `phone`, `consent`, `site-config`).
+- `src/lib/` : logique métier (`catalog`, `cart`, `reviews`, `vitrine`, `json-ld`, `phone`, `consent`, `site-config`,
+  `brands` (marques reconnues dans le nom/description), `guides` (articles Conseils + FAQ de l'accueil), `festive`).
+- `src/components/festive.tsx` + `src/lib/festive.ts` : habillage des fêtes (voir « Saison des fêtes »).
+- `docs/` : `plan-mots-cles.md` (stratégie SEO), `audit-direction-artistique.md` (grille d'audit visuel), `audit-securite.md`.
 - `src/integrations/supabase/` : client paresseux `getSupabase()` (`lazy.ts`) et types (`types.ts`, complétés à la main).
 - `src/server.ts` : en-têtes de sécurité (CSP complète) et cache CDN
   (`s-maxage=60, stale-while-revalidate=600`, sauf `/admin`, `/reset-password`, `/avis`, `/_serverFn`, `/api`).
@@ -100,6 +103,16 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   `sitemap.xml`, image de partage `/og-alkareem-2026.jpg` (changer le nom du fichier pour forcer
   Facebook/WhatsApp à rafraîchir). Vérifications Google/Bing facultatives : `VITE_GOOGLE_SITE_VERIFICATION`,
   `VITE_BING_SITE_VERIFICATION`.
+  Stratégie et mots clés : `docs/plan-mots-cles.md`. Les articles `/conseils/<slug>` viennent de `GUIDES`
+  (`src/lib/guides.ts`) et alimentent seuls le sitemap, `/llms.txt` (référencement dans les IA) et la page
+  Conseils. Données produit : la marque déclarée est celle du fabricant (`brandOf`, `src/lib/brands.ts`),
+  jamais le nom de la boutique. Le sitemap lit `VITE_SUPABASE_URL` en priorité (sinon il lisait une autre base).
+- **Saison des fêtes** (`isFestiveSeason()` : du 1er décembre au 6 janvier inclus, tout s'active et se retire
+  seul) : neige sur l'accueil, étoiles dans le bandeau, bonnet de Noël sur le « A » du logo, reflet doré sur les
+  photos, pluie d'étoiles à l'ajout au panier, affiche d'accueil `src/assets/festive-hero-*.webp`, vœux dans le
+  bandeau (`festiveGreeting()` : fêtes en décembre, bonne année du 1er au 6 janvier, version courte sur mobile).
+  Effets animés coupés si « réduire les animations » ; rendus après montage (pas d'écart d'hydratation), sauf
+  l'affiche et les vœux, choisis au rendu serveur pour que l'image LCP soit la bonne.
 - **Mesure d'audience** : bannière de consentement (`alk_consent_v1`), rien n'est chargé avant acceptation ;
   Vercel Web Analytics ajouté le 18/10/2026.
 - **Admin** : verrouillage après plusieurs échecs de connexion, déconnexion après 1 h d'inactivité.
@@ -111,6 +124,25 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 - Vérifier un déploiement via les statuts GitHub deployments ou Vercel (les URL de preview renvoient 302 : SSO).
 - Messages de commit en anglais, conventionnels (`feat:`, `fix:`…). Interface et textes du site en français.
 - Aucune modification de base sans accord explicite.
+- Dossier de travail : le clone principal est sur `feat/refonte-2027-prototypes` avec des fichiers non commités
+  (prototypes 2027, migration `least_privilege_grants`) : ne pas y toucher. Les PR des fêtes partent d'un
+  worktree séparé `../alkareem-fetes` (créé depuis `origin/main`, serveur local « fetes » sur le port 3002).
+- Vérifier un changement visible : Playwright en Python (déjà installé) sur `localhost:3002` puis sur le site
+  en ligne, à 320/360/375/390/412/1280 px.
+- Toujours répondre au client en français simple.
+
+### Visuels et IA (marketing)
+
+- Outils du client dans son Chrome : ChatGPT (offre gratuite, image indisponible au-delà du quota), Gemini
+  (Nano Banana 3), Arena (image « Max », vidéo en duel A/B, limite ~3 h), Google Flow (images gratuites ;
+  vidéos Veo 3.1 à 10 crédits, refuse souvent les prompts avec une personne et bloque l'automatisation trop
+  rapide). Demander l'accord avant tout téléchargement et avant d'accepter une offre de crédits.
+- Règles qui marchent : format et cadrage en premier, un seul sujet décrit précisément, lumière + objectif,
+  liste d'interdits (texte, logo, prix, mains déformées), flacons sans marque. **Ne pas forcer le violet de la
+  charte** dans les images : le client trouve ça artificiel, préférer des couleurs naturelles et chaudes.
+- **Jamais de texte écrit par l'IA** sur une affiche : générer le fond sans texte, puis poser titre, logo, site
+  et WhatsApp en HTML (polices `public/fonts/`) rendu avec Playwright. Pas de promotion ni de prix.
+- Dialogues vidéo : ajouter « French only, the characters say ONLY these exact lines » (sinon l'IA invente).
 
 ## Historique
 
@@ -128,10 +160,28 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 8. **Novembre 2026** : Migration complète vers la base Supabase personnelle `dnakohzxqxpnqfopxtni` (96 produits, 7 catégories, preuves, témoignages). Architecture résiliente avec failover automatique vers Lovable (`zoagwbhgpaslyjjsdnnv`) et loaders SSR protégés contre les erreurs 500. Création d'un miroir PostgreSQL externe sur Neon (`neon.tech`) avec script d'export et d'injection automatique `scripts/push-to-neon.mjs`. Variables Vercel de production mises à jour et validées.
 9. **03/11/2026** : images rapatriées de Lovable vers la base principale (`scripts/migrate-images-from-lovable.mjs`) et vignettes WebP précalculées dans `thumbs/` (`scripts/generate-thumbnails.mjs`) : l'offre gratuite n'a pas de redimensionnement d'images. Les 10 commandes, 1 message et 7 avis d'avant le 01/11, oubliés par la migration, ont été réimportés (`scripts/export-lovable-orders.mjs`).
 
+10. **Décembre 2026 (fêtes)** : effets de fêtes (PR #23), audit direction artistique (#24 : photos preuves,
+    onglet vide, volumes « 100 ml », placeholders), sitemap 106 produits (#25), rayon Unisexe reconnu (#26),
+    pied de page en 2 colonnes sur mobile (#27), bonnet de Noël (#28), affiche d'accueil des fêtes (#29),
+    vœux + titre mobile adaptatif + marque fabricant + article Noël (#30), articles diaspora et Afrique de l'Ouest
+
+- FAQ diaspora (#31). Marketing hors dépôt dans `marketing-fetes-2026/` (exclu via `.git/info/exclude`) :
+  prompts, affiches réseaux 4:5 et 9:16, pub « L'accolade » (plans Flow, aperçus), liste de retrait
+  `retrait-fetes-2027.md`.
+
 ## Reste à faire / idées
 
 - Automatisation continue : mettre en place un workflow GitHub Actions de synchronisation quotidienne vers Neon et Lovable (nécessite le secret `NEON_DATABASE_URL`).
 - Pub V9 : ajouter musique/voix off ; remplacer la scène « avis » par un vrai avis publié ; offre du moment,
   compte Instagram de la marque ; versions 15 s, 6 s et 4:5.
-- Google Business Profile + Search Console ; acheter `alkareemparfumerie.com` (orthographe correcte) en redirection.
+- Google Business Profile (levier SEO n°1), avis Google, annuaires (GoAfrica…), lien du site dans toutes les bios,
+  Search Console ; acheter `alkareemparfumerie.com` (orthographe correcte) en redirection.
+- Pub « L'accolade » (scénario v4 dans `marketing-fetes-2026/prompts.md`) : générer les plans B à F dans Flow,
+  voix off ElevenLabs (voix « Fatou ») et musique, puis montage final (~55 s).
+- À confirmer avec la cliente : moyen de paiement pour la diaspora (la page dit « à convenir sur WhatsApp ») ;
+  données légales (RCCM, IFU, responsable) et textes cookies/politiques proposés dans
+  `marketing-fetes-2026/propositions-site.md` ; ajouter « pour homme et femme » à 9 descriptions (base).
+- Corrections de données en base (avec accord) : coquille « profuits » dans une légende de preuve, noms en
+  minuscules (« Intense man by fragrance world », « Eternal vanille »).
+- PR #22 (page `/fetes`) toujours ouverte.
 - Règle de limitation de débit dans le pare-feu Vercel ; déconnecter GitHub dans Lovable.
