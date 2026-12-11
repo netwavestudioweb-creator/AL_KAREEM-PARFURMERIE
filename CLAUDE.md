@@ -134,15 +134,29 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 ### Visuels et IA (marketing)
 
 - Outils du client dans son Chrome : ChatGPT (offre gratuite, image indisponible au-delà du quota), Gemini
-  (Nano Banana 3), Arena (image « Max », vidéo en duel A/B, limite ~3 h), Google Flow (images gratuites ;
-  vidéos Veo 3.1 à 10 crédits, refuse souvent les prompts avec une personne et bloque l'automatisation trop
-  rapide). Demander l'accord avant tout téléchargement et avant d'accepter une offre de crédits.
+  (Nano Banana 3), Arena (image « Max » ; vidéo : 2 par 24 h, modèle tiré au sort, droits non documentés →
+  exploration seulement), Google Flow (images gratuites ; **50 crédits/jour** non cumulables ; depuis le 5/12 seuls
+  **Veo 3.1 Lite** (10 crédits / 8 s en 720p, pas d'Extend) et **Omni Flash 1.2** (8 crédits en 360p, 24 en 720p,
+  voix `@Voice` avec ingrédients) ; génération souvent bloquée 15 h – 18 h à Cotonou ; refuse parfois les
+  personnes ; bloque l'automatisation trop rapide → espacer les lancements). ElevenLabs : **l'offre gratuite
+  interdit l'usage commercial**. Demander l'accord avant tout téléchargement et avant d'accepter une offre de crédits.
+- Téléchargements depuis le navigateur intégré (Flow) : le fichier n'arrive dans Téléchargements qu'après la
+  confirmation « Enregistrer » du client ; sinon lui demander de télécharger lui-même.
 - Règles qui marchent : format et cadrage en premier, un seul sujet décrit précisément, lumière + objectif,
   liste d'interdits (texte, logo, prix, mains déformées), flacons sans marque. **Ne pas forcer le violet de la
   charte** dans les images : le client trouve ça artificiel, préférer des couleurs naturelles et chaudes.
 - **Jamais de texte écrit par l'IA** sur une affiche : générer le fond sans texte, puis poser titre, logo, site
   et WhatsApp en HTML (polices `public/fonts/`) rendu avec Playwright. Pas de promotion ni de prix.
-- Dialogues vidéo : ajouter « French only, the characters say ONLY these exact lines » (sinon l'IA invente).
+- Vidéo (recherche des 5 experts, `marketing-fetes-2026/guide-video-ia-accolade.md`) : Veo n'est garanti qu'en
+  anglais → « Both characters speak only in French. French only, the characters say ONLY this exact line » ;
+  **un seul personnage parle par plan**, une réplique de 12 mots max, puis une action muette jusqu'à la fin
+  (sinon l'IA invente des phrases) ; pas de « Hmm… » ni de points de suspension en début de réplique ; marque
+  écrite « Al Karim » dans les répliques ; personnages et lumière en blocs collés **mot pour mot** dans chaque
+  plan, fiches personnages sur fond gris en ingrédients ; un geste lent + une expression par plan ; champ /
+  contrechamp plutôt que deux personnes face caméra ; pas de dialogue pendant une accolade ; sous-titres,
+  musique, écrans et logos posés au montage. Vérifier chaque plan par transcription (faster-whisper installé ;
+  décoder l'audio avec ffmpeg en PCM 16 kHz, `av.open` plante). Plan B : ElevenLabs (Voice Changer ou synthèse) +
+  recalage des lèvres.
 
 ## Historique
 
@@ -163,11 +177,14 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 10. **Décembre 2026 (fêtes)** : effets de fêtes (PR #23), audit direction artistique (#24 : photos preuves,
     onglet vide, volumes « 100 ml », placeholders), sitemap 106 produits (#25), rayon Unisexe reconnu (#26),
     pied de page en 2 colonnes sur mobile (#27), bonnet de Noël (#28), affiche d'accueil des fêtes (#29),
-    vœux + titre mobile adaptatif + marque fabricant + article Noël (#30), articles diaspora et Afrique de l'Ouest
-
-- FAQ diaspora (#31). Marketing hors dépôt dans `marketing-fetes-2026/` (exclu via `.git/info/exclude`) :
-  prompts, affiches réseaux 4:5 et 9:16, pub « L'accolade » (plans Flow, aperçus), liste de retrait
-  `retrait-fetes-2027.md`.
+    vœux + titre mobile adaptatif + marque fabricant + article Noël (#30), articles diaspora et Afrique de
+    l'Ouest et FAQ diaspora (#31), CLAUDE.md (#32). Marketing hors dépôt dans `marketing-fetes-2026/` (exclu via
+    `.git/info/exclude`) : prompts, affiches réseaux 4:5 et 9:16, affiches d'accueil, pub « L'accolade »
+    (plans Flow, aperçus, guide des 5 experts, dossier de réalisation), liste de retrait `retrait-fetes-2027.md`.
+11. **11/12/2026** : premier essai de la pub « L'accolade » jugé raté par le client (anglais, répliques inventées,
+    visages changeants, plans répétitifs). Recherche par 5 experts IA (personnages, réalisation, lumière, voix,
+    outils) → guide `guide-video-ia-accolade.md` et dossier de réalisation `scenario-realisateur-accolade.md`
+    (14 plans, ≈ 46 s, Sèna et Koffi), en attente de la validation du client.
 
 ## Reste à faire / idées
 
@@ -176,8 +193,9 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   compte Instagram de la marque ; versions 15 s, 6 s et 4:5.
 - Google Business Profile (levier SEO n°1), avis Google, annuaires (GoAfrica…), lien du site dans toutes les bios,
   Search Console ; acheter `alkareemparfumerie.com` (orthographe correcte) en redirection.
-- Pub « L'accolade » (scénario v4 dans `marketing-fetes-2026/prompts.md`) : générer les plans B à F dans Flow,
-  voix off ElevenLabs (voix « Fatou ») et musique, puis montage final (~55 s).
+- Pub « L'accolade » : faire valider `marketing-fetes-2026/scenario-realisateur-accolade.md` (prénoms, ton, regard
+  caméra, musique, voix off), puis fiches personnages (gratuit), un plan test (plan 4) pour le français, les
+  12 plans (~240 crédits Flow, 4 à 5 jours), montage (sous-titres, musique, capture du site, carte finale).
 - À confirmer avec la cliente : moyen de paiement pour la diaspora (la page dit « à convenir sur WhatsApp ») ;
   données légales (RCCM, IFU, responsable) et textes cookies/politiques proposés dans
   `marketing-fetes-2026/propositions-site.md` ; ajouter « pour homme et femme » à 9 descriptions (base).
