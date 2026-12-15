@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout";
 import boutique from "@/assets/boutique.webp";
-import heroPerfumes from "@/assets/hero-perfumes.jpg";
 import { PerksStrip } from "@/components/home-sections";
 import { whatsappLink } from "@/lib/products";
 import { ArrowRight, Heart, MessageCircle, Sparkles, Users } from "lucide-react";
@@ -100,14 +99,8 @@ function AboutPage() {
       </section>
 
       {/* Histoire */}
-      <section className="mx-auto mt-12 grid w-full max-w-[1320px] gap-8 px-4 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 lg:px-8">
-        <img
-          src={heroPerfumes}
-          alt="Flacons de parfum en boutique"
-          loading="lazy"
-          className="aspect-[4/3] w-full rounded-2xl object-cover"
-        />
-        <div className="flex flex-col gap-4">
+      <section className="mx-auto mt-12 w-full max-w-[1320px] px-4 lg:mt-20 lg:px-8">
+        <div className="flex max-w-[820px] flex-col gap-4">
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-ink">
             Notre engagement
           </span>
@@ -142,13 +135,15 @@ function AboutPage() {
             {SITE_CONFIG.founder.jobTitle} d'Al Kareem Parfumerie
           </p>
           <p className="text-[15.5px] leading-relaxed text-foreground/80">
-            Derrière Al Kareem, il y a une personne : {SITE_CONFIG.founder.givenName}. C'est elle
-            qui choisit chaque parfum de la boutique, vérifie les flacons avant la vente et répond
-            elle-même à vos questions, en boutique à Cotonou comme sur WhatsApp.
+            Al Kareem Parfumerie, c'est d'abord une femme et une passion : celle de{" "}
+            {SITE_CONFIG.founder.givenName} pour les beaux parfums. Elle a fondé la maison à Cotonou
+            avec une exigence simple : ne proposer que des fragrances authentiques, choisies une à
+            une.
           </p>
           <p className="text-[15.5px] leading-relaxed text-foreground/80">
-            Son engagement est simple : ne vendre que des parfums authentiques et aider chaque
-            client(e) à trouver la fragrance qui lui ressemble.
+            Chaque flacon passe entre ses mains avant d'être vendu. Et quand vous hésitez entre deux
+            parfums, c'est elle qui vous écoute et vous conseille, en boutique comme sur WhatsApp,
+            pour vous aider à trouver la fragrance qui vous ressemble.
           </p>
           <a
             href={whatsappLink(

@@ -12,9 +12,9 @@ export const SITE_CONFIG = {
   logoUrl: `${SITE_URL}/alkareem-logo.jpg`,
   /** Fondatrice : une vraie personne derrière la boutique (confiance des clients et des assistants IA). */
   founder: {
-    name: "Khadidja Sidibe Hassane",
+    name: "Khadidja SIDIBE HASSANE",
     givenName: "Khadidja",
-    familyName: "Sidibe Hassane",
+    familyName: "SIDIBE HASSANE",
     jobTitle: "Fondatrice et gérante",
     imageUrl: `${SITE_URL}/fondatrice-khadidja.webp`,
   },
