@@ -126,6 +126,51 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* Fondatrice */}
+      <section
+        id="fondatrice"
+        className="mx-auto mt-12 grid w-full max-w-[1320px] scroll-mt-24 gap-8 px-4 lg:mt-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16 lg:px-8"
+      >
+        <div className="order-2 flex flex-col gap-4 lg:order-1">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-ink">
+            La fondatrice
+          </span>
+          <h2 className="font-serif text-[30px] font-medium leading-tight text-primary-deep lg:text-[44px]">
+            {SITE_CONFIG.founder.name}
+          </h2>
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground/60">
+            {SITE_CONFIG.founder.jobTitle} d'Al Kareem Parfumerie
+          </p>
+          <p className="text-[15.5px] leading-relaxed text-foreground/80">
+            Derrière Al Kareem, il y a une personne : {SITE_CONFIG.founder.givenName}. C'est elle
+            qui choisit chaque parfum de la boutique, vérifie les flacons avant la vente et répond
+            elle-même à vos questions, en boutique à Cotonou comme sur WhatsApp.
+          </p>
+          <p className="text-[15.5px] leading-relaxed text-foreground/80">
+            Son engagement est simple : ne vendre que des parfums authentiques et aider chaque
+            client(e) à trouver la fragrance qui lui ressemble.
+          </p>
+          <a
+            href={whatsappLink(
+              `Bonjour ${SITE_CONFIG.founder.givenName}, j'aimerais un conseil parfum.`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-primary-deep px-6 text-[15px] font-semibold text-primary-foreground hover:bg-primary"
+          >
+            <MessageCircle className="h-4 w-4" /> Demander conseil à {SITE_CONFIG.founder.givenName}
+          </a>
+        </div>
+        <img
+          src="/fondatrice-khadidja.webp"
+          alt={`${SITE_CONFIG.founder.name}, fondatrice d'Al Kareem Parfumerie`}
+          width={810}
+          height={1080}
+          loading="lazy"
+          className="order-1 mx-auto aspect-[3/4] w-full max-w-[440px] rounded-2xl object-cover object-top lg:order-2"
+        />
+      </section>
+
       {/* Valeurs */}
       <section className="mt-12 bg-secondary py-12 lg:mt-20 lg:py-20">
         <div className="mx-auto w-full max-w-[1320px] px-4 lg:px-8">

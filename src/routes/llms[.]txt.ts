@@ -19,6 +19,8 @@ export const Route = createFileRoute("/llms.txt")({
           "",
           `Aussi appelée : ${SITE_CONFIG.alternateNames.join(", ")}.`,
           "",
+          `Fondée et tenue par ${SITE_CONFIG.founder.name} (${SITE_CONFIG.founder.jobTitle.toLowerCase()}), qui sélectionne les parfums et conseille les clients en boutique et sur WhatsApp : ${url}/a-propos#fondatrice`,
+          "",
           "## Rayons",
           ...Object.entries(GENRE_SEO).map(
             ([slug, s]) => `- [${s.title}](${url}/boutique/genre/${slug}) : ${s.description}`,

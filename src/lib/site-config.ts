@@ -10,6 +10,14 @@ export const SITE_CONFIG = {
     "Parfumerie de référence à Cotonou, Bénin. Parfums femme, homme, unisexe, huiles concentrées, brumes et coffrets d'exception. Commande WhatsApp, livraison au Bénin et dans la sous-région.",
   url: SITE_URL,
   logoUrl: `${SITE_URL}/alkareem-logo.jpg`,
+  /** Fondatrice : une vraie personne derrière la boutique (confiance des clients et des assistants IA). */
+  founder: {
+    name: "Khadidja Sidibe Hassane",
+    givenName: "Khadidja",
+    familyName: "Sidibe Hassane",
+    jobTitle: "Fondatrice et gérante",
+    imageUrl: `${SITE_URL}/fondatrice-khadidja.webp`,
+  },
   // Nom de fichier versionné : changer d'image oblige Facebook/WhatsApp à rafraîchir leur cache.
   ogImageUrl: `${SITE_URL}/og-alkareem-2026.jpg`,
   /** Variantes sous lesquelles les clients cherchent la boutique (homonymes : Google doit relier toutes ces formes à nous). */

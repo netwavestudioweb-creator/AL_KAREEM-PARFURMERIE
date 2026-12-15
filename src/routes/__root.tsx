@@ -119,6 +119,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           `https://wa.me/${SITE_CONFIG.whatsapp.replace(/[^0-9]/g, "")}`,
         ],
         areaServed: SITE_CONFIG.areaServed,
+        founder: {
+          "@type": "Person",
+          "@id": `${SITE_CONFIG.url}/a-propos#fondatrice`,
+          name: SITE_CONFIG.founder.name,
+          givenName: SITE_CONFIG.founder.givenName,
+          familyName: SITE_CONFIG.founder.familyName,
+          jobTitle: SITE_CONFIG.founder.jobTitle,
+          image: SITE_CONFIG.founder.imageUrl,
+          url: `${SITE_CONFIG.url}/a-propos#fondatrice`,
+          worksFor: { "@id": `${SITE_CONFIG.url}/#organization` },
+        },
         contactPoint: {
           "@type": "ContactPoint",
           telephone: SITE_CONFIG.phone,
