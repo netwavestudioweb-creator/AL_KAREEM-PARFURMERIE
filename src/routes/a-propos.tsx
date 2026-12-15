@@ -142,8 +142,8 @@ function AboutPage() {
           </p>
           <p className="text-[15.5px] leading-relaxed text-foreground/80">
             Chaque flacon passe entre ses mains avant d'être vendu. Et quand vous hésitez entre deux
-            parfums, c'est elle qui vous écoute et vous conseille, en boutique comme sur WhatsApp,
-            pour vous aider à trouver la fragrance qui vous ressemble.
+            parfums, c'est elle qui vous écoute et vous conseille, en boutique comme sur WhatsApp.
+            Son objectif : aider chaque client(e) à trouver son goût olfactif.
           </p>
           <a
             href={whatsappLink(
