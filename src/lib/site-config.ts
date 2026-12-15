@@ -17,6 +17,7 @@ export const SITE_CONFIG = {
     familyName: "SIDIBE HASSANE",
     jobTitle: "Fondatrice et gérante",
     imageUrl: `${SITE_URL}/fondatrice-khadidja.webp`,
+    sameAs: ["https://www.instagram.com/khadisidibehassan/"],
   },
   // Nom de fichier versionné : changer d'image oblige Facebook/WhatsApp à rafraîchir leur cache.
   ogImageUrl: `${SITE_URL}/og-alkareem-2026.jpg`,

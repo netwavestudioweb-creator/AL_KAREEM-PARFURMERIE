@@ -129,6 +129,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           image: SITE_CONFIG.founder.imageUrl,
           url: `${SITE_CONFIG.url}/a-propos#fondatrice`,
           worksFor: { "@id": `${SITE_CONFIG.url}/#organization` },
+          sameAs: SITE_CONFIG.founder.sameAs,
         },
         contactPoint: {
           "@type": "ContactPoint",
