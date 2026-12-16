@@ -107,6 +107,11 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   (`src/lib/guides.ts`) et alimentent seuls le sitemap, `/llms.txt` (référencement dans les IA) et la page
   Conseils. Données produit : la marque déclarée est celle du fabricant (`brandOf`, `src/lib/brands.ts`),
   jamais le nom de la boutique. Le sitemap lit `VITE_SUPABASE_URL` en priorité (sinon il lisait une autre base).
+  Fondatrice : **Khadidja SIDIBE HASSANE** (nom de famille en majuscules, sans accent), `SITE_CONFIG.founder`
+  (`src/lib/site-config.ts`) → section `/a-propos#fondatrice` (photo `public/fondatrice-khadidja.webp`), `Person`
+  `founder` dans le JSON-LD Organization (`sameAs` Instagram `@khadisidibehassan`) et ligne dans `/llms.txt`.
+  Icônes **carrées** obligatoires (Google/Bing n'affichent pas une icône 302×401) : `favicon.ico` 16/32/48,
+  `favicon-96.png`, `icon-192.png`, `icon-512.png` (= logo JSON-LD), `apple-touch-icon.png`.
 - **Saison des fêtes** (`isFestiveSeason()` : du 1er décembre au 6 janvier inclus, tout s'active et se retire
   seul) : neige sur l'accueil, étoiles dans le bandeau, bonnet de Noël sur le « A » du logo, reflet doré sur les
   photos, pluie d'étoiles à l'ajout au panier, affiche d'accueil `src/assets/festive-hero-*.webp`, vœux dans le
@@ -157,6 +162,26 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   musique, écrans et logos posés au montage. Vérifier chaque plan par transcription (faster-whisper installé ;
   décoder l'audio avec ffmpeg en PCM 16 kHz, `av.open` plante). Plan B : ElevenLabs (Voice Changer ou synthèse) +
   recalage des lèvres.
+- **Test du français validé le 15/12** : Veo 3.1 Lite en texte → vidéo, 9:16, avec la règle ci-dessus → réplique
+  exacte « On l'a trouvé chez Al Karim. » (langue fr à 99 %). Flow est connecté au compte Google du client dans le
+  navigateur intégré ; Flow empêche de lire le son par script (CORS) : télécharger en « 720p Taille d'origine »,
+  le client confirme « Enregistrer », puis transcrire. Plans Flow rangés dans `TAFF 11-12-26/flow-plans/`.
+- **Montage : HyperFrames** (plugin Claude Code 0.10.45, Node ≥ 22.19 requis → Node LTS installé). Lancer la CLI
+  avec `node ~/.claude/plugins/cache/hyperframes/hyperframes/0.10.45/hyperframes/scripts/plugin-cli.mjs <cmd>`
+  (`check`, `snapshot --at …`, `render --output …`), jamais `npx hyperframes` dans le projet. Le navigateur intégré
+  n'a pas de réseau (GSAP en CDN absent) : juger les images avec `snapshot`. Zone sûre 9:16 : texte entre x 120 et
+  888, y 288 et 1248. **Voix gratuite** : Kokoro (licence Apache, `ff_siwis`, eSpeak NG installé) prononce mal
+  « Al Kareem » et « authentique » → réservé au secours ; voix réelle de Khadidja en priorité. Aussi installés :
+  MotionClone (`C:\Users\HP\MotionClone`, besoin de `codex login`, quota ChatGPT gratuit), Codex CLI.
+- **Rôles des IA et jury** (`TAFF 11-12-26/jury-et-roles-ia.md`) : Gemini = personnages et images de départ ;
+  Flow = animation ; ChatGPT = textes et légendes ; Arena = comparaison à l'aveugle ; HyperFrames = montage.
+  Chaque vidéo est notée sur **100** (accroche 15, clarté 15, crédibilité 15, français/voix 10, image 10, rythme 10,
+  marque 10, appel à l'action 10, lisibilité 5) par un agent Claude qui ne l'a pas faite (+ Gemini, ChatGPT, Arena) :
+  ≥ 85 on publie, 70–84 on corrige, < 70 on refait ; veto : anglais, réplique inventée, faux flacon, main
+  déformée, faux témoignage, info fausse. Notes dans `TAFF 11-12-26/notes-jury/`.
+- **Pas de faux témoignage** : aucune personne générée par IA ne dit « j'ai acheté » ; vidéos IA marquées « Mise en
+  scène » / contenu IA. Éviter les marques « inspirées de » (Fragrance World, ex. Ophylia) quand le message parle de
+  contrefaçon ; ne jamais mettre une citation dans la bouche de Khadidja sans qu'elle l'ait dite.
 
 ## Historique
 
@@ -185,17 +210,55 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     visages changeants, plans répétitifs). Recherche par 5 experts IA (personnages, réalisation, lumière, voix,
     outils) → guide `guide-video-ia-accolade.md` et dossier de réalisation `scenario-realisateur-accolade.md`
     (14 plans, ≈ 46 s, Sèna et Koffi), en attente de la validation du client.
+12. **12–15/12/2026** : 4 affiches des fêtes finalisées sans nouvelle IA (`TAFF 11-12-26/finales/`, sources HTML
+    dans `sources/`) : coffrets passés du violet au bordeaux, vrais produits (9PM Elixir, Cream Velvet, Ophylia,
+    Fakhar) à la place des flacons inventés, un vœu unique « Joyeuses fêtes ! », « Commandez sur WhatsApp »,
+    zones sûres de la story ; rapport de critique (`rapport-critique-affiches.md`). Section « La fondatrice »
+    (#34), nom en majuscules + texte + bannière cookies refaite + image retirée de « Notre engagement » (#35),
+    phrase de Khadidja « aider chaque client(e) à trouver son goût olfactif » (#36), Instagram de la fondatrice
+    dans le JSON-LD (#37), icônes carrées (#38). Dossiers vidéo : `film-cadeau-qui-se-remarque-FINAL.md`
+    (30 s, 7 plans Flow, 70 crédits + 30 de réserve), `videos-ugc-FINAL.md` (6 UGC : 3 vraies personnes,
+    3 IA sans faux témoignage), `plan-video-aujourdhui.md`. Vidéo « Khadidja » 30 s montée dans HyperFrames
+    (`TAFF 11-12-26/video-khadidja/`, rendus `AlKareem_Khadidja_30s_v1…v4.mp4`) : notée 64 → 77 → 82/100 par le
+    juré Claude, sans veto ; v4 = image finale, **sans son**.
 
 ## Reste à faire / idées
+
+**En cours (vidéo des fêtes, décembre 2026)**
+
+- Vidéo « Khadidja » 30 s : recevoir le **vocal de Khadidja** (texte dans `plan-video-aujourdhui.md`, ~20 s,
+  vocal WhatsApp) → le nettoyer, le caler pour qu'il réponde à la question dès 3,3 s, sous-titres mot à mot dans la
+  bande du bas (~1400–1650 px), musique libre de droits qui marque chaque carte produit ; si possible 2–3 s filmées
+  au téléphone (ses mains qui sortent/vaporisent un flacon). Puis jury complet (Claude + Gemini + ChatGPT + Arena),
+  objectif ≥ 85, version 15 s, publication TikTok / Reels / Shorts / Facebook / statut WhatsApp avec la légende
+  du plan.
+- À confirmer par Khadidja avant publication : elle vérifie elle-même chaque flacon (« Chaque flacon passe entre ses
+  mains », « Flacons vérifiés avant la vente ») ; Cream Velvet est bien de Khadlaj.
+- Film « Le cadeau qui se remarque » : test du français réussi (P8) ; suite = P6, P7, P3 (30 crédits, **accord du
+  client à demander**), puis P4, P1, P5 ; image de Sèna tirée de P8 comme référence pour garder le visage.
+- UGC : demander à la boutique une photo du vrai paquet cadeau, une vidéo de préparation de commande (mains) et
+  une cliente volontaire (accord écrit) ; à défaut, coffret bordeaux des affiches et plans Flow de mains sans marque.
+- Affiches et statuts « Bonne année » (à publier du 1er au 6 janvier) ; le 7/01 retrait des visuels de fêtes
+  (`retrait-fetes-2027.md`).
+
+**Visibilité (priorité n°1)**
+
+- Recherche du 15/12 : le site sort 1er résultat web Google (« parfums cotonou ») et ~6e sur Bing, mais **absent de
+  l'aperçu IA de Google et des cartes** : il cite les boutiques qui ont une fiche Maps avec avis et un Instagram
+  actif. → Khadidja crée/valide **Google Business Profile**, **Bing Places**, Apple Business Connect (code envoyé
+  à la boutique), puis demande des avis Google ; publier les vidéos partout avec « Al Kareem Parfumerie » dans le
+  titre ; tester chaque mois les mêmes questions dans ChatGPT, Gemini et Google.
+- Vérifier dans quelques semaines que le logo carré s'affiche dans Google et Bing.
+
+**Autres**
 
 - Automatisation continue : mettre en place un workflow GitHub Actions de synchronisation quotidienne vers Neon et Lovable (nécessite le secret `NEON_DATABASE_URL`).
 - Pub V9 : ajouter musique/voix off ; remplacer la scène « avis » par un vrai avis publié ; offre du moment,
   compte Instagram de la marque ; versions 15 s, 6 s et 4:5.
-- Google Business Profile (levier SEO n°1), avis Google, annuaires (GoAfrica…), lien du site dans toutes les bios,
-  Search Console ; acheter `alkareemparfumerie.com` (orthographe correcte) en redirection.
-- Pub « L'accolade » : faire valider `marketing-fetes-2026/scenario-realisateur-accolade.md` (prénoms, ton, regard
-  caméra, musique, voix off), puis fiches personnages (gratuit), un plan test (plan 4) pour le français, les
-  12 plans (~240 crédits Flow, 4 à 5 jours), montage (sous-titres, musique, capture du site, carte finale).
+- Annuaires (GoAfrica…), lien du site dans toutes les bios, Search Console ; acheter `alkareemparfumerie.com`
+  (orthographe correcte) en redirection.
+- Pub « L'accolade » (45 s, 12 plans, ~240 crédits) : remplacée pour les fêtes par le film 30 s « Le cadeau qui se
+  remarque » ; à reprendre plus tard si le client le souhaite.
 - À confirmer avec la cliente : moyen de paiement pour la diaspora (la page dit « à convenir sur WhatsApp ») ;
   données légales (RCCM, IFU, responsable) et textes cookies/politiques proposés dans
   `marketing-fetes-2026/propositions-site.md` ; ajouter « pour homme et femme » à 9 descriptions (base).
