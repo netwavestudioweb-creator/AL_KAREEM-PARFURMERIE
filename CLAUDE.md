@@ -242,26 +242,33 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 
 ## Reste à faire / idées
 
-**En cours (vidéo des fêtes, décembre 2026)**
+**En cours (état au 17/12/2026)**
 
-- Vidéo « Khadidja » 30 s : les **vraies images sont reçues** (rushes ci-dessus) ; il ne manque que le **vocal de
-  Khadidja** (~20 s, texte dans `plan-video-aujourdhui.md`, vocal WhatsApp). Puis : intégrer 2–3 s de rush-2/3
-  (Teriaq) et rush-0 (coffret) en v5, son des rushes coupé ; nettoyer et caler la voix pour qu'elle réponde à la
-  question dès 3,3 s ; sous-titres mot à mot dans la bande du bas (~1400–1650 px) ; musique libre de droits qui
-  marque chaque carte produit. Puis jury complet (Claude + Gemini + ChatGPT + Arena), objectif ≥ 85, version 15 s,
-  publication TikTok / Reels / Shorts / Facebook / statut WhatsApp avec la légende du plan.
-- UGC avec les rushes : « Je prépare votre coffret » (rush-0), « Déballage d'un Teriaq » (rush-2 + 3), « Votre
-  commande dans le sac Al Kareem » (rush-1) ; rush-5 (cliente) seulement après son accord écrit ; rush-4 trop flou.
-- Pas d'autres confirmations à attendre du client : s'en tenir aux affirmations **déjà publiées sur le site**
-  (flacons vérifiés avant la vente, paiement à la réception, livraison) et aux faits vérifiés en ligne ; ne rien
-  inventer de plus. Musique : ajouter un son de la bibliothèque TikTok/Instagram au moment de publier (licence de
-  la plateforme), ou une musique libre de droits au montage.
+1. **Attendu du client : le vocal de ~20 s de Khadidja** (seule chose qu'il fournira ; texte dans
+   `plan-video-aujourdhui.md`, vocal WhatsApp). Dès réception : vidéo « Khadidja » 30 s en v5 → nettoyer la voix,
+   la caler pour qu'elle réponde à la question dès 3,3 s, sous-titres mot à mot dans la bande du bas
+   (~1400–1650 px), 2–3 s des rushes (coffret, Teriaq) son coupé, musique libre de droits ; jury ≥ 85 ; version
+   15 s. La même voix peut ensuite être posée sur les 2 vidéos courtes (gain de points « Français et voix »).
+2. **À publier par le client** : `AlKareem_ugc-coffret_v5.mp4` et `AlKareem_ugc-teriaq_v4.mp4` (85/100) sur TikTok,
+   Reels, Shorts, Facebook et statut WhatsApp, avec une musique de la bibliothèque de l'appli et « Al Kareem
+   Parfumerie » dans le titre/la légende. Facultatif : faire noter par Gemini, ChatGPT et Arena (jury complet).
+3. **Semaine du 21/12** : fiches Google Maps / Bing / Apple (voir « Visibilité »).
+4. **Le 7/01/2027** : retrait des visuels de fêtes (`retrait-fetes-2027.md`). Affiches « Bonne année » : prêtes
+   côté client.
+
+**Règles pour la suite**
+
+- Ne plus attendre d'autres éléments ni confirmations du client : vérifier en ligne ou s'en tenir à ce qui est
+  **déjà publié sur le site** (flacons vérifiés avant la vente, paiement à la réception, livraison) et à ce qui se
+  voit à l'image ; ne rien inventer. Ne pas nommer un produit qui n'est pas au catalogue sans le vérifier.
+- Rush-5 (cliente) non utilisable sans son accord écrit ; porte-clés de rush-1 à ne pas montrer (comptes
+  personnels, 3e numéro).
+
+**Plus tard (vidéo)**
+
 - Film « Le cadeau qui se remarque » : test du français réussi (P8) ; suite = P6, P7, P3 (30 crédits, **accord du
   client à demander**), puis P4, P1, P5 ; image de Sèna tirée de P8 comme référence pour garder le visage.
-- Rush-5 (cliente) : **non utilisé** faute d'accord écrit. Teriaq n'est pas sur le site : la vidéo dit
-  « Disponible sur WhatsApp » ; l'ajouter au catalogue serait un plus.
-- Affiches « Bonne année » : prêtes (fournies par le client). Le 7/01 : retrait des visuels de fêtes
-  (`retrait-fetes-2027.md`).
+- Ajouter le Teriaq (Lattafa) au catalogue du site (la vidéo dit « Disponible sur WhatsApp »).
 
 **Visibilité (priorité n°1)**
 
