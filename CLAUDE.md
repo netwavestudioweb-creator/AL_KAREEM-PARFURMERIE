@@ -235,6 +235,10 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     `TAFF 11-12-26/ugc-coffret`, `ugc-teriaq`, `ugc-sac` → `AlKareem_ugc-*.mp4` (18 s, 28,5 s, 21 s), générées
     par un script réutilisable (voir le projet `ugc-*/index.html`). Fiches Google Maps / Bing reportées à la
     semaine du 21/12 ; affiches « Bonne année » déjà prêtes côté client.
+    Après 4 tours de jury : **2 vidéos finales publiables (85/100 chacune, sans veto)** :
+    `AlKareem_ugc-coffret_v5.mp4` (15,6 s, coffret + sac) et `AlKareem_ugc-teriaq_v4.mp4` (17,4 s). La vidéo du sac
+    seule est abandonnée (porte-clés avec comptes personnels TikTok/Snapchat et 3e numéro). Accroche Teriaq :
+    « Un parfum neuf, sous film d'origine » (vérifiable à l'image). Sans voix, ces vidéos plafonnent vers 85–87.
 
 ## Reste à faire / idées
 
