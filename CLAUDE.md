@@ -229,6 +229,12 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     déballe chez elle, visage à la fin (**accord écrit nécessaire**, son à couper). Rush-0, 2, 3 = preuve « entre ses
     mains » demandée par le jury. Teriaq n'est pas sur le site (ne pas le légender comme produit du catalogue sans
     vérifier). Le sac affiche aussi un 2e numéro (01 69 94 84 61).
+14. **17/12/2026** : décision du client : **il ne fournira plus que le vocal de ~20 s** ; tout le reste, Claude
+    le vérifie ou le trouve lui-même. Vérifié en ligne : Cream Velvet = Khadlaj (2025), Teriaq = Lattafa (2024,
+    unisexe). 3 vidéos courtes montées avec les rushes (son coupé, habillage texte, carte WhatsApp) dans
+    `TAFF 11-12-26/ugc-coffret`, `ugc-teriaq`, `ugc-sac` → `AlKareem_ugc-*.mp4` (18 s, 28,5 s, 21 s), générées
+    par un script réutilisable (voir le projet `ugc-*/index.html`). Fiches Google Maps / Bing reportées à la
+    semaine du 21/12 ; affiches « Bonne année » déjà prêtes côté client.
 
 ## Reste à faire / idées
 
@@ -242,19 +248,22 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   publication TikTok / Reels / Shorts / Facebook / statut WhatsApp avec la légende du plan.
 - UGC avec les rushes : « Je prépare votre coffret » (rush-0), « Déballage d'un Teriaq » (rush-2 + 3), « Votre
   commande dans le sac Al Kareem » (rush-1) ; rush-5 (cliente) seulement après son accord écrit ; rush-4 trop flou.
-- À confirmer par Khadidja avant publication : elle vérifie elle-même chaque flacon (« Chaque flacon passe entre ses
-  mains », « Flacons vérifiés avant la vente ») ; Cream Velvet est bien de Khadlaj.
+- Pas d'autres confirmations à attendre du client : s'en tenir aux affirmations **déjà publiées sur le site**
+  (flacons vérifiés avant la vente, paiement à la réception, livraison) et aux faits vérifiés en ligne ; ne rien
+  inventer de plus. Musique : ajouter un son de la bibliothèque TikTok/Instagram au moment de publier (licence de
+  la plateforme), ou une musique libre de droits au montage.
 - Film « Le cadeau qui se remarque » : test du français réussi (P8) ; suite = P6, P7, P3 (30 crédits, **accord du
   client à demander**), puis P4, P1, P5 ; image de Sèna tirée de P8 comme référence pour garder le visage.
-- Demander à la boutique : l'accord écrit de la cliente de rush-5 ; si Teriaq doit être cité, l'ajouter au site.
-- Affiches et statuts « Bonne année » (à publier du 1er au 6 janvier) ; le 7/01 retrait des visuels de fêtes
+- Rush-5 (cliente) : **non utilisé** faute d'accord écrit. Teriaq n'est pas sur le site : la vidéo dit
+  « Disponible sur WhatsApp » ; l'ajouter au catalogue serait un plus.
+- Affiches « Bonne année » : prêtes (fournies par le client). Le 7/01 : retrait des visuels de fêtes
   (`retrait-fetes-2027.md`).
 
 **Visibilité (priorité n°1)**
 
 - Recherche du 15/12 : le site sort 1er résultat web Google (« parfums cotonou ») et ~6e sur Bing, mais **absent de
   l'aperçu IA de Google et des cartes** : il cite les boutiques qui ont une fiche Maps avec avis et un Instagram
-  actif. → Khadidja crée/valide **Google Business Profile**, **Bing Places**, Apple Business Connect (code envoyé
+  actif. → **semaine du 21/12** : Khadidja crée/valide **Google Business Profile**, **Bing Places**, Apple Business Connect (code envoyé
   à la boutique), puis demande des avis Google ; publier les vidéos partout avec « Al Kareem Parfumerie » dans le
   titre ; tester chaque mois les mêmes questions dans ChatGPT, Gemini et Google.
 - Vérifier dans quelques semaines que le logo carré s'affiche dans Google et Bing.
