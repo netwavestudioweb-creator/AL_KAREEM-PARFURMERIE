@@ -18,7 +18,11 @@ export function SiteLayout({
       <FestiveRoot />
       <SiteHeader />
       <main className="flex-1">{children}</main>
-      {!hideFooter && <SiteFooter />}
+      {!hideFooter && (
+        <div className="defer-render">
+          <SiteFooter />
+        </div>
+      )}
       <WhatsAppFab />
       <MobileTabBar />
     </div>

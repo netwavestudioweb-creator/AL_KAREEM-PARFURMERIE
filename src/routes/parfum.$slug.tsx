@@ -9,7 +9,7 @@ import {
   formatFCFA,
   whatsappLink,
 } from "@/lib/products";
-import { useCart } from "@/lib/cart";
+import { useAddItem } from "@/lib/cart";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { burstStars } from "@/lib/festive";
 import { trackProductView, trackAddToCart, trackWhatsAppClick } from "@/lib/analytics";
@@ -24,6 +24,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
+import { afterPaint } from "@/lib/after-paint";
 import { sitePhotoUrl } from "@/lib/site-photo";
 
 import { SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
@@ -176,7 +177,7 @@ function ProductPage() {
     queryFn: () => fetchProductBySlug(slug),
   });
   const { data: all = [] } = useQuery({ queryKey: ["products"], queryFn: () => fetchProducts() });
-  const { addItem } = useCart();
+  const addItem = useAddItem();
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
   const [descOpen, setDescOpen] = useState(false);
@@ -253,7 +254,8 @@ function ProductPage() {
   const addToCart = (e: MouseEvent<HTMLButtonElement>) => {
     if (!product.inStock) return;
     addItem(product, qty);
-    burstStars(e.currentTarget);
+    const button = e.currentTarget;
+    afterPaint(() => burstStars(button));
     trackAddToCart(product, qty);
     toast.success(`${product.name} ajouté au panier`, {
       action: { label: "Voir le panier", onClick: () => (window.location.href = "/panier") },

@@ -6,6 +6,7 @@ import { ProductCard } from "./product-card";
 import { ProductSkeleton } from "./ProductSkeleton";
 import { CONSEIL_MESSAGE, GENRES } from "./site-header";
 import { whatsappLink } from "@/lib/products";
+import { afterPaint } from "@/lib/after-paint";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 const PAGE_SIZE = 24;
@@ -157,8 +158,8 @@ export function ShopListing({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setFiltersOpen(true)}
-            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-input bg-card px-4 text-sm font-semibold lg:hidden"
+            onClick={() => afterPaint(() => setFiltersOpen(true))}
+            className="active:bg-secondary inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-input bg-card px-4 text-sm font-semibold lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
             Filtres{activeCount > 0 ? ` (${activeCount})` : ""}

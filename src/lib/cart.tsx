@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Product } from "./products";
 import type { LiveProductInfo } from "./catalog";
 
@@ -29,6 +29,8 @@ export interface CartSyncReport {
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
+/** À part et stable : une carte parfum ne se redessine pas à chaque changement du panier. */
+const AddItemContext = createContext<CartContextValue["addItem"] | null>(null);
 const STORAGE_KEY = "alkareem_cart_v1";
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -49,7 +51,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (hydrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items, hydrated]);
 
-  const addItem = (p: Product, qty = 1) => {
+  const addItem = useCallback((p: Product, qty = 1) => {
     setItems((prev) => {
       const existing = prev.find((i) => i.productId === p.id);
       if (existing) {
@@ -67,7 +69,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         },
       ];
     });
-  };
+  }, []);
 
   const removeItem = (productId: string) =>
     setItems((prev) => prev.filter((i) => i.productId !== productId));
@@ -103,9 +105,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     <CartContext.Provider
       value={{ items, addItem, removeItem, updateQty, clear, syncWithLive, total, count }}
     >
-      {children}
+      <AddItemContext.Provider value={addItem}>{children}</AddItemContext.Provider>
     </CartContext.Provider>
   );
+}
+
+export function useAddItem() {
+  const addItem = useContext(AddItemContext);
+  if (!addItem) throw new Error("useAddItem must be inside CartProvider");
+  return addItem;
 }
 
 export function useCart() {
