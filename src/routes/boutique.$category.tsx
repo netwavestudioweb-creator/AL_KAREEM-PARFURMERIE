@@ -5,6 +5,8 @@ import { SiteLayout } from "@/components/layout";
 import { ShopListing } from "@/components/shop-listing";
 import { fetchProducts, fetchCategories } from "@/lib/products";
 import { CATEGORY_SEO } from "@/lib/category-seo";
+import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
 const KNOWN_CATEGORY_SLUGS = [
@@ -33,8 +35,9 @@ export const Route = createFileRoute("/boutique/$category")({
       queryKey: ["products"],
       queryFn: () => fetchProducts(),
     });
+    return { name: categories.find((c) => c.slug === params.category)?.name };
   },
-  head: ({ params }) => {
+  head: ({ params, loaderData }) => {
     const readable = params.category
       .split("-")
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
@@ -62,6 +65,17 @@ export const Route = createFileRoute("/boutique/$category")({
         { name: "twitter:image", content: SITE_CONFIG.ogImageUrl },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: jsonLd(
+            breadcrumbJsonLd([
+              { name: "Boutique", path: "/boutique" },
+              { name: loaderData?.name ?? readable, path: `/boutique/${params.category}` },
+            ]),
+          ),
+        },
+      ],
     };
   },
   component: CategoryPage,
@@ -95,7 +109,7 @@ function CategoryPage() {
   return (
     <SiteLayout>
       <ShopListing
-        title={catName}
+        title={`${catName} à Cotonou`}
         subtitle="Livraison au Bénin et dans la sous-région"
         crumbs={[
           { label: "Accueil", to: "/" },

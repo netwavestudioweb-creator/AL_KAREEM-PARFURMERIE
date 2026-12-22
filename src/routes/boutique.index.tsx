@@ -12,6 +12,8 @@ import { ShopListing } from "@/components/shop-listing";
 import { normalizeSearch } from "@/lib/catalog";
 import { fetchProducts, fetchCategories } from "@/lib/products";
 import { useMemo } from "react";
+import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
 /** Supprime les paramètres hérités (ex: `max`, ancien filtre prix supprimé). */
@@ -53,6 +55,12 @@ export const Route = createFileRoute("/boutique/")({
       { name: "twitter:image", content: SITE_CONFIG.ogImageUrl },
     ],
     links: [{ rel: "canonical", href: getCanonicalUrl("/boutique") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: jsonLd(breadcrumbJsonLd([{ name: "Boutique", path: "/boutique" }])),
+      },
+    ],
   }),
   loader: async ({ context, location }) => {
     const searchParams = new URLSearchParams(location.search);
@@ -120,7 +128,13 @@ function BoutiquePage() {
   return (
     <SiteLayout>
       <ShopListing
-        title={q ? `Résultats pour « ${q} »` : promo ? "Offres du moment" : "Toute la boutique"}
+        title={
+          q
+            ? `Résultats pour « ${q} »`
+            : promo
+              ? "Offres du moment"
+              : "Boutique de parfums à Cotonou"
+        }
         crumbs={[{ label: "Accueil", to: "/" }, { label: "Boutique" }]}
         products={matching}
         categories={categories}

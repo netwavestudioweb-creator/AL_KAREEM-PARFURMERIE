@@ -3,6 +3,7 @@ import { BRANDS } from "@/lib/brands";
 import { GUIDES } from "@/lib/guides";
 import { Instagram, MessageCircle, Phone, MapPin } from "lucide-react";
 import { whatsappLink } from "@/lib/products";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export function SiteFooter() {
   return (
@@ -98,8 +99,10 @@ export function SiteFooter() {
             <li className="flex items-start gap-2">
               <MapPin className="h-4 w-4 mt-0.5 shrink-0" /> Cotonou, Bénin
             </li>
-            <li className="flex items-start gap-2">
-              <Phone className="h-4 w-4 mt-0.5 shrink-0" /> +229 01 61 88 89 87
+            <li>
+              <a href={`tel:${SITE_CONFIG.phone}`} className="flex items-start gap-2">
+                <Phone className="h-4 w-4 mt-0.5 shrink-0" /> {SITE_CONFIG.phoneDisplay}
+              </a>
             </li>
             <li>
               <a

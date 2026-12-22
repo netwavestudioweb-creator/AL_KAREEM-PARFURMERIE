@@ -3,6 +3,35 @@ export const SITE_URL =
   (typeof process !== "undefined" && process.env?.SITE_URL) ||
   "https://www.al-kareemparfurmerie.com";
 
+export interface OpeningHours {
+  /** Jours en anglais (format schema.org) : "Monday"… "Sunday". */
+  days: string[];
+  /** Format 24 h : "09:00". */
+  opens: string;
+  closes: string;
+  /** Texte affiché sur la page Contact, ex. « Lun – Sam · 9h – 20h ». */
+  label: string;
+}
+
+/**
+ * Fiche locale à compléter quand la patronne aura confirmé ces informations.
+ * Un champ à `null` n'est publié nulle part (page Contact, données Google, llms.txt).
+ * Mêmes valeurs, au caractère près, que sur les fiches Google, Bing et Apple.
+ */
+export const LOCAL_INFO: {
+  streetAddress: string | null;
+  openingHours: OpeningHours[] | null;
+  geo: { latitude: number; longitude: number } | null;
+  /** Lien « Partager » de la fiche Google Maps. */
+  googleMapsUrl: string | null;
+} = {
+  streetAddress: null,
+  // « Lun–Sam 9h–20h, dimanche sur rendez-vous » était publié sans confirmation : à remettre ici si c'est exact.
+  openingHours: null,
+  geo: null,
+  googleMapsUrl: null,
+};
+
 export const SITE_CONFIG = {
   name: "Al Kareem Parfumerie",
   tagline: "Sublimez votre aura",
@@ -31,20 +60,18 @@ export const SITE_CONFIG = {
   ],
   /** Profils officiels (relient la marque à ses comptes pour Google). */
   sameAs: ["https://www.instagram.com/khadisidibehassan/"],
-  openingHours: {
-    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    opens: "09:00",
-    closes: "20:00",
-  },
   areaServed: ["Bénin", "Togo", "Nigeria", "Niger", "Burkina Faso", "Côte d'Ivoire", "Ghana"],
+  /** Villes livrées citées sur le site (page Contact, CGV, panier). */
+  citiesServed: ["Cotonou", "Abomey-Calavi", "Porto-Novo"],
   phone: "+2290161888987",
+  phoneDisplay: "+229 01 61 88 89 87",
   whatsapp: "+2290161888987",
   address: {
     addressLocality: "Cotonou",
     addressCountry: "BJ",
   },
   currency: "XOF",
-  priceRange: "FCFA",
+  paymentMethods: ["Espèces", "MTN MoMo", "Moov Money", "Carte bancaire"],
 };
 
 export function getCanonicalUrl(path: string = ""): string {

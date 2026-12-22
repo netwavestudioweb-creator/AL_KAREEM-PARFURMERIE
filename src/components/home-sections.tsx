@@ -174,7 +174,10 @@ export function HomeFaq() {
             Al Kareem Parfumerie est une parfumerie de Cotonou spécialisée dans les parfums
             originaux : parfums femme, parfums homme, parfums unisexe et orientaux, huiles
             concentrées, brumes et coffrets cadeaux. Commandez sur le site ou sur WhatsApp, nous
-            livrons à Cotonou, dans tout le Bénin et dans la sous-région.
+            livrons à Cotonou, dans tout le Bénin et dans la sous-région.{" "}
+            <Link to="/contact" className="font-medium text-primary underline">
+              Contacter la boutique
+            </Link>
           </p>
           <ul className="mt-5 flex flex-col gap-2 text-[14.5px]">
             {GUIDES.slice(0, 3).map((g) => (

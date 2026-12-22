@@ -12,15 +12,18 @@ import {
   Wallet,
 } from "lucide-react";
 import { whatsappLink } from "@/lib/products";
+import { findGuide } from "@/lib/guides";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { toast } from "sonner";
-import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
+import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
+import { LOCAL_INFO, OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: `Contact & Boutique — ${SITE_CONFIG.name}` },
+      { title: "Contact : parfumerie à Cotonou, Bénin | Al Kareem" },
       {
         name: "description",
         content:
@@ -40,6 +43,12 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:image", content: SITE_CONFIG.ogImageUrl },
     ],
     links: [{ rel: "canonical", href: getCanonicalUrl("/contact") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: jsonLd(breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])),
+      },
+    ],
   }),
   component: ContactPage,
 });
@@ -47,6 +56,14 @@ export const Route = createFileRoute("/contact")({
 const INPUT =
   "h-[50px] w-full rounded-xl border border-input bg-card px-3.5 text-base font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/15";
 const LABEL = "flex flex-col gap-1.5 text-[13px] font-semibold";
+
+const USEFUL_LINK =
+  "flex min-h-[52px] items-center rounded-2xl border border-border bg-card px-4 py-3 text-[14.5px] font-semibold text-primary hover:border-primary/40";
+const USEFUL_GUIDES = [
+  "acheter-parfum-original-cotonou",
+  "livraison-parfum-afrique-de-l-ouest",
+  "offrir-parfum-benin-depuis-etranger",
+];
 
 const QUICK = [
   {
@@ -58,10 +75,10 @@ const QUICK = [
     tone: "bg-whatsapp text-whatsapp-foreground",
   },
   {
-    href: "tel:+2290161888987",
+    href: `tel:${SITE_CONFIG.phone}`,
     icon: Phone,
     title: "Appeler",
-    desc: "+229 01 61 88 89 87",
+    desc: SITE_CONFIG.phoneDisplay,
     external: false,
     tone: "bg-card text-foreground border border-border",
   },
@@ -129,7 +146,7 @@ function ContactPage() {
           </span>
         </nav>
         <h1 className="mt-3 font-serif text-[34px] font-medium leading-tight text-primary-deep lg:text-5xl">
-          Restons en contact
+          Votre parfumerie à Cotonou
         </h1>
         <p className="mt-2 max-w-xl text-[15px] text-foreground/75">
           Une question, un conseil parfum, une commande particulière ? Nous vous répondons avec
@@ -164,9 +181,16 @@ function ContactPage() {
             <InfoRow
               icon={MapPin}
               title="Cotonou, Bénin"
-              desc="Adresse précise sur demande WhatsApp"
+              desc={LOCAL_INFO.streetAddress ?? "Adresse précise sur demande WhatsApp"}
             />
-            <InfoRow icon={Clock} title="Lun — Sam · 9h - 20h" desc="Dimanche sur rendez-vous" />
+            <InfoRow
+              icon={Clock}
+              title="Horaires"
+              desc={
+                LOCAL_INFO.openingHours?.map((h) => h.label).join(" · ") ??
+                "Écrivez-nous sur WhatsApp avant de passer"
+              }
+            />
             <InfoRow
               icon={Truck}
               title="Livraison"
@@ -275,6 +299,31 @@ function ContactPage() {
             )}
           </section>
         </div>
+
+        {/* Liens utiles avant de commander */}
+        <section className="mt-10" aria-labelledby="liens-utiles">
+          <h2 id="liens-utiles" className="font-serif text-2xl text-primary-deep lg:text-3xl">
+            Commander un parfum au Bénin
+          </h2>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-foreground/75">
+            Choisissez sur le site ou demandez conseil sur WhatsApp. Nous confirmons la
+            disponibilité et la livraison avec vous, et vous payez à la réception.
+          </p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <li>
+              <Link to="/boutique" className={USEFUL_LINK}>
+                Voir tous les parfums de la boutique
+              </Link>
+            </li>
+            {USEFUL_GUIDES.map((slug) => (
+              <li key={slug}>
+                <Link to="/conseils/$slug" params={{ slug }} className={USEFUL_LINK}>
+                  {findGuide(slug)?.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </SiteLayout>
   );

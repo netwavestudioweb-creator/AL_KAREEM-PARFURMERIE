@@ -19,6 +19,7 @@ import { LoadingScreen } from "../components/loading-screen";
 import { SITE_CONFIG } from "../lib/site-config";
 import { ConsentBanner } from "../components/consent-banner";
 import { jsonLd } from "@/lib/json-ld";
+import { storeJsonLd } from "@/lib/local-seo";
 
 function NotFoundComponent() {
   return (
@@ -90,55 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // Mesures d'audience : chargées seulement après consentement (ConsentBanner).
     scripts.push({
       type: "application/ld+json",
-      children: jsonLd({
-        "@context": "https://schema.org",
-        "@type": ["Organization", "Store", "PerfumeStore"],
-        "@id": `${SITE_CONFIG.url}/#organization`,
-        name: SITE_CONFIG.name,
-        alternateName: SITE_CONFIG.alternateNames,
-        url: SITE_CONFIG.url,
-        logo: {
-          "@type": "ImageObject",
-          url: SITE_CONFIG.logoUrl,
-          width: "512",
-          height: "512",
-        },
-        image: SITE_CONFIG.ogImageUrl,
-        description: SITE_CONFIG.description,
-        telephone: SITE_CONFIG.phone,
-        priceRange: SITE_CONFIG.priceRange,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: SITE_CONFIG.address.addressLocality,
-          addressCountry: SITE_CONFIG.address.addressCountry,
-        },
-        currenciesAccepted: SITE_CONFIG.currency,
-        paymentAccepted: "Cash, MTN Mobile Money, Moov Money",
-        sameAs: [
-          ...SITE_CONFIG.sameAs,
-          `https://wa.me/${SITE_CONFIG.whatsapp.replace(/[^0-9]/g, "")}`,
-        ],
-        areaServed: SITE_CONFIG.areaServed,
-        founder: {
-          "@type": "Person",
-          "@id": `${SITE_CONFIG.url}/a-propos#fondatrice`,
-          name: SITE_CONFIG.founder.name,
-          givenName: SITE_CONFIG.founder.givenName,
-          familyName: SITE_CONFIG.founder.familyName,
-          jobTitle: SITE_CONFIG.founder.jobTitle,
-          image: SITE_CONFIG.founder.imageUrl,
-          url: `${SITE_CONFIG.url}/a-propos#fondatrice`,
-          worksFor: { "@id": `${SITE_CONFIG.url}/#organization` },
-          sameAs: SITE_CONFIG.founder.sameAs,
-        },
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: SITE_CONFIG.phone,
-          contactType: "customer service",
-          availableLanguage: ["French"],
-          areaServed: SITE_CONFIG.areaServed,
-        },
-      }),
+      children: jsonLd(storeJsonLd()),
     });
 
     // Codes de validation Search Console / Bing, renseignés dans les variables d'environnement Vercel.

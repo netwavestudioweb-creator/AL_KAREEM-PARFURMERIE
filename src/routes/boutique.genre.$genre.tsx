@@ -6,6 +6,8 @@ import { ShopListing } from "@/components/shop-listing";
 import { matchesGenre, type Genre } from "@/lib/catalog";
 import { fetchCategories, fetchProducts } from "@/lib/products";
 import { GENRE_SEO } from "@/lib/category-seo";
+import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
 const VALID_GENRES = ["femme", "homme", "unisexe"];
@@ -54,6 +56,20 @@ export const Route = createFileRoute("/boutique/genre/$genre")({
         { name: "twitter:image", content: SITE_CONFIG.ogImageUrl },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: jsonLd(
+            breadcrumbJsonLd([
+              { name: "Boutique", path: "/boutique" },
+              {
+                name: `Parfums ${params.genre.toLowerCase()}`,
+                path: `/boutique/genre/${params.genre.toLowerCase()}`,
+              },
+            ]),
+          ),
+        },
+      ],
     };
   },
   component: GenrePage,
@@ -81,7 +97,7 @@ function GenrePage() {
   return (
     <SiteLayout>
       <ShopListing
-        title={`Parfums ${label}`}
+        title={`Parfums ${normGenre} à Cotonou`}
         subtitle={normGenre === "unisexe" ? "Pour elle comme pour lui" : `Sélection ${normGenre}`}
         crumbs={[{ label: "Accueil", to: "/" }, { label: "Boutique", to: "/boutique" }, { label }]}
         products={genreProducts}

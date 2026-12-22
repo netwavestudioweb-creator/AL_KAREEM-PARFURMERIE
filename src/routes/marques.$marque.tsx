@@ -6,6 +6,7 @@ import { ShopListing } from "@/components/shop-listing";
 import { fetchCategories, fetchProducts } from "@/lib/products";
 import { findBrand, matchesBrand } from "@/lib/brands";
 import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/marques/$marque")({
@@ -44,20 +45,12 @@ export const Route = createFileRoute("/marques/$marque")({
       scripts: [
         {
           type: "application/ld+json",
-          children: jsonLd({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_CONFIG.url },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Boutique",
-                item: `${SITE_CONFIG.url}/boutique`,
-              },
-              { "@type": "ListItem", position: 3, name: `Parfums ${name}`, item: url },
-            ],
-          }),
+          children: jsonLd(
+            breadcrumbJsonLd([
+              { name: "Boutique", path: "/boutique" },
+              { name: `Parfums ${name}`, path: `/marques/${params.marque}` },
+            ]),
+          ),
         },
       ],
     };

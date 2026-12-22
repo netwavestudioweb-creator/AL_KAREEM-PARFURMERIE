@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { LOCAL_INFO, SITE_CONFIG } from "@/lib/site-config";
 import { BRANDS } from "@/lib/brands";
 import { GUIDES, HOME_FAQ } from "@/lib/guides";
 import { CATEGORY_SEO, GENRE_SEO } from "@/lib/category-seo";
@@ -41,7 +41,9 @@ export const Route = createFileRoute("/llms.txt")({
           "## Contact",
           `- Site : ${url}`,
           `- WhatsApp : ${SITE_CONFIG.whatsapp}`,
-          `- Adresse : Cotonou, Bénin. Ouvert du lundi au samedi, ${SITE_CONFIG.openingHours.opens}–${SITE_CONFIG.openingHours.closes}.`,
+          `- Adresse : ${LOCAL_INFO.streetAddress ? `${LOCAL_INFO.streetAddress}, ` : ""}Cotonou, Bénin.${LOCAL_INFO.streetAddress ? "" : " Adresse précise sur demande WhatsApp."}`,
+          ...(LOCAL_INFO.openingHours ?? []).map((h) => `- Horaires : ${h.label}`),
+          `- Page contact : ${url}/contact`,
           "",
         ];
         return new Response(lines.join("\n"), {
