@@ -4,12 +4,14 @@ import boutique from "@/assets/boutique.webp";
 import { PerksStrip } from "@/components/home-sections";
 import { whatsappLink } from "@/lib/products";
 import { ArrowRight, Heart, MessageCircle, Sparkles, Users } from "lucide-react";
+import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/a-propos")({
   head: () => ({
     meta: [
-      { title: `À propos — ${SITE_CONFIG.name}` },
+      { title: "À propos : notre parfumerie à Cotonou, Bénin | Al Kareem" },
       {
         name: "description",
         content:
@@ -29,6 +31,12 @@ export const Route = createFileRoute("/a-propos")({
       { name: "twitter:image", content: SITE_CONFIG.ogImageUrl },
     ],
     links: [{ rel: "canonical", href: getCanonicalUrl("/a-propos") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: jsonLd(breadcrumbJsonLd([{ name: "À propos", path: "/a-propos" }])),
+      },
+    ],
   }),
   component: AboutPage,
 });
@@ -54,8 +62,20 @@ const VALUES = [
 function AboutPage() {
   return (
     <SiteLayout>
+      <nav
+        aria-label="Fil d'Ariane"
+        className="mx-auto flex w-full max-w-[1320px] gap-2 px-4 pt-4 text-[13px] text-muted-foreground lg:px-8 lg:pt-6"
+      >
+        <Link to="/" className="hover:text-primary">
+          Accueil
+        </Link>
+        <span aria-hidden>/</span>
+        <span className="text-foreground" aria-current="page">
+          À propos
+        </span>
+      </nav>
       {/* Hero */}
-      <section className="mx-auto mt-1 w-full max-w-[1320px] px-4 lg:mt-6 lg:px-8">
+      <section className="mx-auto mt-3 w-full max-w-[1320px] px-4 lg:px-8">
         <div className="grid overflow-hidden rounded-[18px] bg-[#2D1244] text-white lg:min-h-[480px] lg:grid-cols-2 lg:rounded-[20px]">
           <div className="flex flex-col justify-center gap-4 p-6 lg:gap-5 lg:p-14">
             <span className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-gold lg:text-xs">

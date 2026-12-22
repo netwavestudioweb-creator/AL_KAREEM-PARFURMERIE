@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { SiteLayout } from "@/components/layout";
 import { findGuide, GUIDES } from "@/lib/guides";
 import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
 import { whatsappLink } from "@/lib/products";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
@@ -64,20 +65,12 @@ export const Route = createFileRoute("/conseils/$slug")({
         },
         {
           type: "application/ld+json",
-          children: jsonLd({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_CONFIG.url },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Conseils parfum",
-                item: `${SITE_CONFIG.url}/conseils`,
-              },
-              { "@type": "ListItem", position: 3, name: guide.title, item: url },
-            ],
-          }),
+          children: jsonLd(
+            breadcrumbJsonLd([
+              { name: "Conseils parfum", path: "/conseils" },
+              { name: guide.title, path: `/conseils/${guide.slug}` },
+            ]),
+          ),
         },
       ],
     };

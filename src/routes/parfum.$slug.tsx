@@ -29,6 +29,7 @@ import { sitePhotoUrl } from "@/lib/site-photo";
 
 import { SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
 import { brandOf } from "@/lib/brands";
 import { productAlt } from "@/lib/product-alt";
 import { productDescription, productTitle } from "@/lib/product-seo";
@@ -123,6 +124,7 @@ export const Route = createFileRoute("/parfum/$slug")({
             itemCondition: "https://schema.org/NewCondition",
             seller: {
               "@type": "Organization",
+              "@id": `${SITE_CONFIG.url}/#organization`,
               name: SITE_CONFIG.name,
             },
           },
@@ -131,30 +133,12 @@ export const Route = createFileRoute("/parfum/$slug")({
 
       scripts.push({
         type: "application/ld+json",
-        children: jsonLd({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Accueil",
-              item: SITE_CONFIG.url,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Boutique",
-              item: `${SITE_CONFIG.url}/boutique`,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: p.name,
-              item: url,
-            },
-          ],
-        }),
+        children: jsonLd(
+          breadcrumbJsonLd([
+            { name: "Boutique", path: "/boutique" },
+            { name: p.name, path: `/parfum/${params.slug}` },
+          ]),
+        ),
       });
     }
 

@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteLayout } from "@/components/layout";
 import { GUIDES } from "@/lib/guides";
+import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd } from "@/lib/local-seo";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
 const TITLE = "Conseils : bien choisir son parfum au Bénin | Al Kareem";
@@ -23,6 +25,12 @@ export const Route = createFileRoute("/conseils/")({
       { name: "twitter:image", content: SITE_CONFIG.ogImageUrl },
     ],
     links: [{ rel: "canonical", href: getCanonicalUrl("/conseils") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: jsonLd(breadcrumbJsonLd([{ name: "Conseils parfum", path: "/conseils" }])),
+      },
+    ],
   }),
   component: GuidesIndex,
 });
@@ -42,7 +50,7 @@ function GuidesIndex() {
         </nav>
         <header className="mt-3 max-w-2xl">
           <h1 className="font-serif text-[34px] font-medium leading-tight text-primary-deep lg:text-5xl">
-            Conseils parfum
+            Conseils parfum de votre parfumerie à Cotonou
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-foreground/80">
             Les réponses de notre parfumerie de Cotonou aux questions que l'on nous pose le plus :

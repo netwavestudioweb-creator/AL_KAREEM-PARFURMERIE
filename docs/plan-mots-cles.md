@@ -87,11 +87,10 @@ Une page = un groupe de recherches. Les pages ne se concurrencent pas entre elle
    [business.google.com](https://business.google.com). Nom exact « Al Kareem Parfumerie »,
    catégorie principale **Parfumerie**, catégories secondaires *Magasin de cosmétiques* et *Boutique de cadeaux*,
    adresse ou zone desservie Cotonou, téléphone +229 01 61 88 89 87, site
-   `https://www.al-kareemparfurmerie.com`, horaires lun–sam 9 h–20 h, 10 photos minimum (boutique, flacons, logo).
-   Dans la description, reprenez les mots clés : « parfumerie à Cotonou, parfums authentiques, parfums orientaux,
-   huiles concentrées, coffrets, livraison au Bénin, paiement à la livraison ».
+   `https://www.al-kareemparfurmerie.com`, horaires réels (à confirmer), 10 photos minimum (boutique, flacons, logo).
+   Guide pas à pas et textes prêts à coller : `seo/05-visibilite-locale.md`.
 2. **Avis Google** : envoyez le lien d'avis de la fiche aux clients livrés (en plus du système d'avis du site).
-   Visez 20 avis au premier mois ; demandez-leur de citer le parfum acheté (ex. « mon Khamrah »).
+   Demandez à tous les clients, sans rien offrir en échange ni dicter le contenu (règles de Google).
 3. **Google Search Console** : [search.google.com/search-console](https://search.google.com/search-console),
    propriété de domaine `al-kareemparfurmerie.com`. Soumettre `sitemap.xml`, puis « Inspecter l'URL » →
    « Demander l'indexation » pour l'accueil et les 5 pages `/conseils/...`.

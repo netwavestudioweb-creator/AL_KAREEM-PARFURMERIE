@@ -239,6 +239,9 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     `AlKareem_ugc-coffret_v5.mp4` (15,6 s, coffret + sac) et `AlKareem_ugc-teriaq_v4.mp4` (17,4 s). La vidéo du sac
     seule est abandonnée (porte-clés avec comptes personnels TikTok/Snapchat et 3e numéro). Accroche Teriaq :
     « Un parfum neuf, sous film d'origine » (vérifiable à l'image). Sans voix, ces vidéos plafonnent vers 85–87.
+15. **22/12/2026 (SEO lot 4)** : fiche boutique JSON-LD unique (`src/lib/local-seo.ts`), fil d'Ariane sur toutes les
+    pages indexables sauf l'accueil. Adresse, horaires, GPS et lien Maps non confirmés : à remplir dans `LOCAL_INFO`
+    (`src/lib/site-config.ts`), sinon rien n'est publié. Guide des fiches Google/Bing/Apple : `seo/05-visibilite-locale.md`.
 
 ## Reste à faire / idées
 

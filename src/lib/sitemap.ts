@@ -13,8 +13,8 @@ const GENRES: Genre[] = ["femme", "homme", "unisexe"];
 
 /** Pages fixes sans date en base : à mettre à jour quand leur contenu change vraiment. */
 const FIXED_PAGES = [
-  { path: "/a-propos", lastmod: "2026-12-15" },
-  { path: "/contact", lastmod: "2026-12-09" },
+  { path: "/a-propos", lastmod: "2026-12-22" },
+  { path: "/contact", lastmod: "2026-12-22" },
 ];
 
 const latest = (dates: string[]): string | undefined =>
