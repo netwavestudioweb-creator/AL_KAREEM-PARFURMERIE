@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 /**
  * Aperçu de partage d'une fiche : la photo du flacon entière, centrée en 1200×630 sur un fond
  * tiré de la même photo (floutée). JPEG, le format lu partout (WhatsApp, Facebook…).
- * En cas de problème : image de marque, jamais une erreur.
+ * En cas de problème : la photo telle quelle, sinon l'image de marque ; jamais une erreur.
  */
 async function render(photoUrl: string): Promise<Uint8Array<ArrayBuffer>> {
   const res = await fetch(photoUrl, { signal: AbortSignal.timeout(8000) });
@@ -36,9 +36,10 @@ export const Route = createFileRoute("/og/parfum/$slug")({
   server: {
     handlers: {
       GET: async ({ params }) => {
+        let photo: string | null = null;
         try {
           const product = await fetchProductBySlug(params.slug.replace(/\.jpg$/i, ""));
-          const photo = product && sharePhotoUrl(product);
+          photo = product && sharePhotoUrl(product);
           if (photo) {
             return new Response(await render(photo), {
               headers: {
@@ -53,7 +54,10 @@ export const Route = createFileRoute("/og/parfum/$slug")({
         }
         return new Response(null, {
           status: 302,
-          headers: { Location: SITE_CONFIG.ogImageUrl, "Cache-Control": "public, max-age=300" },
+          headers: {
+            Location: photo ?? SITE_CONFIG.ogImageUrl,
+            "Cache-Control": "public, max-age=300",
+          },
         });
       },
     },
