@@ -87,7 +87,14 @@ function ReviewPage() {
     <div className="min-h-[100dvh] bg-background px-4 pb-16 pt-[max(2rem,env(safe-area-inset-top,0px))]">
       <div className="mx-auto flex max-w-lg flex-col gap-6">
         <header className="flex flex-col items-center gap-2 text-center">
-          <img src="/alkareem-logo.webp" alt="" width={56} height={75} className="h-14 w-auto" />
+          <img
+            src="/alkareem-logo.webp"
+            alt=""
+            loading="lazy"
+            width={56}
+            height={75}
+            className="h-14 w-auto"
+          />
           <span className="font-serif text-2xl text-primary-deep">Al Kareem</span>
           <span className="text-[10px] uppercase tracking-[0.35em] text-gold-ink">Parfumerie</span>
         </header>

@@ -22,6 +22,7 @@ import {
 } from "@/lib/catalog";
 import { fetchProofs, fetchTestimonials, fetchVerifiedTestimonialIds } from "@/lib/vitrine";
 import { whatsappLink } from "@/lib/products";
+import { productAlt } from "@/lib/product-alt";
 import { GUIDES, HOME_FAQ } from "@/lib/guides";
 import { ProductCard } from "./product-card";
 import { CONSEIL_MESSAGE, GENRES } from "./site-header";
@@ -32,12 +33,12 @@ import festiveHero640 from "@/assets/festive-hero-640.webp";
 import festiveHero960 from "@/assets/festive-hero-960.webp";
 import festiveHero1376 from "@/assets/festive-hero-1376.webp";
 import boutiqueImg from "@/assets/boutique.webp";
-import femmeImg from "@/assets/product-femme.jpg";
-import hommeImg from "@/assets/product-homme.jpg";
-import unisexeImg from "@/assets/product-unisexe.jpg";
-import oudImg from "@/assets/product-oud.jpg";
-import citrusImg from "@/assets/product-citrus.jpg";
-import coffretImg from "@/assets/product-coffret.jpg";
+import femmeImg from "@/assets/product-femme.webp";
+import hommeImg from "@/assets/product-homme.webp";
+import unisexeImg from "@/assets/product-unisexe.webp";
+import oudImg from "@/assets/product-oud.webp";
+import citrusImg from "@/assets/product-citrus.webp";
+import coffretImg from "@/assets/product-coffret.webp";
 import { Snowfall } from "@/components/festive";
 import { isFestiveSeason } from "@/lib/festive";
 
@@ -446,8 +447,10 @@ export function NewArrivals({ products }: { products: Product[] }) {
         >
           <img
             src={boutiqueImg}
-            alt=""
+            alt="Rayons de parfums en boutique (illustration)"
             loading="lazy"
+            width={1200}
+            height={800}
             className="absolute inset-0 h-full w-full object-cover"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-[#1e0a2d]/90 to-[#1e0a2d]/10" />
@@ -596,7 +599,7 @@ export function ScentQuizAndGifts({ products }: { products: Product[] }) {
                 >
                   <img
                     src={p.image}
-                    alt=""
+                    alt={productAlt(p)}
                     loading="lazy"
                     width={56}
                     height={56}
@@ -629,8 +632,10 @@ export function ScentQuizAndGifts({ products }: { products: Product[] }) {
       >
         <img
           src={coffretImg}
-          alt="Coffret cadeau Al Kareem"
+          alt="Coffret cadeau de deux parfums avec ruban (illustration)"
           loading="lazy"
+          width={800}
+          height={800}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-[#1e0a2d]/90 to-[#1e0a2d]/5" />
@@ -669,7 +674,7 @@ export function TrustSection() {
       ? proofs
           .slice(0, 3)
           .map((p) => ({ src: p.image_url, alt: p.caption || "Preuve d'authenticité Al Kareem" }))
-      : [{ src: boutiqueImg, alt: "Boutique Al Kareem à Cotonou" }];
+      : [{ src: boutiqueImg, alt: "Rayons de parfums en boutique (illustration)" }];
 
   return (
     <section className={`${CONTAINER} mt-9 lg:mt-[72px]`}>
@@ -691,6 +696,8 @@ export function TrustSection() {
               src={p.src}
               alt={p.alt}
               loading="lazy"
+              width={600}
+              height={800}
               className="aspect-[3/4] w-full rounded-xl bg-secondary object-contain lg:rounded-[14px]"
             />
           ))}

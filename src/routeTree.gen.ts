@@ -38,6 +38,7 @@ import { Route as AdminProduitsIdRouteImport } from './routes/admin/produits.$id
 import { Route as AdminProduitsNouveauRouteImport } from './routes/admin/produits.nouveau'
 import { Route as ApiPushNewOrderRouteImport } from './routes/api.push.new-order'
 import { Route as BoutiqueGenreGenreRouteImport } from './routes/boutique.genre.$genre'
+import { Route as OgParfumSlugRouteImport } from './routes/og.parfum.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -184,6 +185,11 @@ const BoutiqueGenreGenreRoute = BoutiqueGenreGenreRouteImport.update({
   path: '/boutique/genre/$genre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OgParfumSlugRoute = OgParfumSlugRouteImport.update({
+  id: '/og/parfum/$slug',
+  path: '/og/parfum/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -215,6 +221,7 @@ export interface FileRoutesByFullPath {
   '/admin/produits/nouveau': typeof AdminProduitsNouveauRoute
   '/api/push/new-order': typeof ApiPushNewOrderRoute
   '/boutique/genre/$genre': typeof BoutiqueGenreGenreRoute
+  '/og/parfum/$slug': typeof OgParfumSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/admin/produits/nouveau': typeof AdminProduitsNouveauRoute
   '/api/push/new-order': typeof ApiPushNewOrderRoute
   '/boutique/genre/$genre': typeof BoutiqueGenreGenreRoute
+  '/og/parfum/$slug': typeof OgParfumSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -277,6 +285,7 @@ export interface FileRoutesById {
   '/admin/produits/nouveau': typeof AdminProduitsNouveauRoute
   '/api/push/new-order': typeof ApiPushNewOrderRoute
   '/boutique/genre/$genre': typeof BoutiqueGenreGenreRoute
+  '/og/parfum/$slug': typeof OgParfumSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -310,6 +319,7 @@ export interface FileRouteTypes {
     | '/admin/produits/nouveau'
     | '/api/push/new-order'
     | '/boutique/genre/$genre'
+    | '/og/parfum/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -340,6 +350,7 @@ export interface FileRouteTypes {
     | '/admin/produits/nouveau'
     | '/api/push/new-order'
     | '/boutique/genre/$genre'
+    | '/og/parfum/$slug'
   id:
     | '__root__'
     | '/'
@@ -371,6 +382,7 @@ export interface FileRouteTypes {
     | '/admin/produits/nouveau'
     | '/api/push/new-order'
     | '/boutique/genre/$genre'
+    | '/og/parfum/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -395,6 +407,7 @@ export interface RootRouteChildren {
   ConseilsIndexRoute: typeof ConseilsIndexRoute
   ApiPushNewOrderRoute: typeof ApiPushNewOrderRoute
   BoutiqueGenreGenreRoute: typeof BoutiqueGenreGenreRoute
+  OgParfumSlugRoute: typeof OgParfumSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -602,6 +615,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BoutiqueGenreGenreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/og/parfum/$slug': {
+      id: '/og/parfum/$slug'
+      path: '/og/parfum/$slug'
+      fullPath: '/og/parfum/$slug'
+      preLoaderRoute: typeof OgParfumSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -653,6 +673,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConseilsIndexRoute: ConseilsIndexRoute,
   ApiPushNewOrderRoute: ApiPushNewOrderRoute,
   BoutiqueGenreGenreRoute: BoutiqueGenreGenreRoute,
+  OgParfumSlugRoute: OgParfumSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

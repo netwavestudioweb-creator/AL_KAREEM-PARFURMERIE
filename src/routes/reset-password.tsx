@@ -56,6 +56,9 @@ function ResetPasswordPage() {
           <img
             src="/alkareem-logo.webp"
             alt="Al Kareem"
+            loading="lazy"
+            width={56}
+            height={56}
             className="h-14 w-14 mx-auto mb-3 object-contain rounded-full"
           />
           <h1 className="font-serif text-2xl text-gray-900">Nouveau mot de passe</h1>
