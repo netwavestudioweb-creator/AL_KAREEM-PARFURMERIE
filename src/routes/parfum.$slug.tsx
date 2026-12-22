@@ -24,6 +24,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
+import { sitePhotoUrl } from "@/lib/site-photo";
 
 import { SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 import { jsonLd } from "@/lib/json-ld";
@@ -233,7 +234,9 @@ function ProductPage() {
     );
   }
 
-  const images = product.largeImages.length > 0 ? product.largeImages : [product.image];
+  const images = (product.largeImages.length > 0 ? product.largeImages : [product.image]).map(
+    sitePhotoUrl,
+  );
   const sameCategory = all.filter(
     (p) => p.id !== product.id && p.inStock && p.categorySlug === product.categorySlug,
   );
@@ -340,7 +343,7 @@ function ProductPage() {
                   className={`h-[60px] w-[60px] overflow-hidden rounded-[10px] lg:h-20 lg:w-20 ${i === activeImg ? "ring-2 ring-primary-deep" : "border border-border opacity-80 hover:opacity-100"}`}
                 >
                   <img
-                    src={product.images[i] ?? src}
+                    src={product.images[i] ? sitePhotoUrl(product.images[i]) : src}
                     alt={productAlt(product, i)}
                     loading="lazy"
                     width={80}

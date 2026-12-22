@@ -23,6 +23,7 @@ import {
 import { fetchProofs, fetchTestimonials, fetchVerifiedTestimonialIds } from "@/lib/vitrine";
 import { whatsappLink } from "@/lib/products";
 import { productAlt } from "@/lib/product-alt";
+import { sitePhotoUrl } from "@/lib/site-photo";
 import { GUIDES, HOME_FAQ } from "@/lib/guides";
 import { ProductCard } from "./product-card";
 import { CONSEIL_MESSAGE, GENRES } from "./site-header";
@@ -267,7 +268,7 @@ export function UniverseCircles({ categories }: { categories: Category[] }) {
       label: c.name,
       slug: c.slug,
       img: c.image_url
-        ? getOptimizedImageUrl(c.image_url, 264, 264, 75)
+        ? sitePhotoUrl(getOptimizedImageUrl(c.image_url, 264, 264, 75))
         : (CATEGORY_FALLBACK_IMAGES[c.slug] ?? boutiqueImg),
     }));
 
@@ -598,7 +599,7 @@ export function ScentQuizAndGifts({ products }: { products: Product[] }) {
                   className="flex items-center gap-2.5 rounded-xl bg-card p-2 hover:ring-1 hover:ring-primary/30"
                 >
                   <img
-                    src={p.image}
+                    src={sitePhotoUrl(p.image)}
                     alt={productAlt(p)}
                     loading="lazy"
                     width={56}
