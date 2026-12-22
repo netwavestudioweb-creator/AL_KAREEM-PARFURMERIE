@@ -34,8 +34,10 @@ export function ConsentBanner() {
         </p>
         <p className="text-[13.5px] leading-relaxed text-foreground/85">
           Avec votre accord, nous utilisons des cookies de statistiques (Google Analytics, Microsoft
-          Clarity) pour comprendre comment le site est utilisé. Aucun cookie publicitaire, et vos
-          données ne sont jamais vendues.{" "}
+          Clarity) pour comprendre comment le site est utilisé.
+        </p>
+        <p className="text-[13.5px] leading-relaxed text-foreground/85">
+          Aucun cookie publicitaire, et vos données ne sont jamais vendues.{" "}
           <Link to="/confidentialite" className="font-semibold text-primary-deep underline">
             En savoir plus
           </Link>

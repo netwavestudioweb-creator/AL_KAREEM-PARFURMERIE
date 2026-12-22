@@ -198,11 +198,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       links: [
         ...(supabaseOrigin
           ? [
-              {
-                rel: "preconnect" as const,
-                href: supabaseOrigin,
-                crossOrigin: "anonymous" as const,
-              },
+              // Sans crossOrigin : les <img> n'utilisent pas une connexion ouverte en mode CORS.
+              { rel: "preconnect" as const, href: supabaseOrigin },
               { rel: "dns-prefetch" as const, href: supabaseOrigin },
             ]
           : []),

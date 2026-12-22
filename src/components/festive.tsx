@@ -33,19 +33,34 @@ export function Snowfall({ count = 28 }: { count?: number }) {
   const [flakes, setFlakes] = useState<Flake[]>([]);
   useEffect(() => {
     if (!on) return;
-    setFlakes(
-      Array.from({ length: count }, () => {
-        const duration = 8 + Math.random() * 8;
-        return {
-          left: Math.random() * 100,
-          size: 2 + Math.random() * 3.5,
-          duration,
-          delay: -Math.random() * duration, // déjà en train de tomber à l'arrivée
-          drift: -30 + Math.random() * 60,
-          opacity: 0.45 + Math.random() * 0.5,
-        };
-      }),
-    );
+    const start = () => {
+      // Écran étroit : moitié moins de flocons, pour la même densité et moins de travail.
+      const total = window.innerWidth < 1024 ? Math.ceil(count / 2) : count;
+      setFlakes(
+        Array.from({ length: total }, () => {
+          const duration = 8 + Math.random() * 8;
+          return {
+            left: Math.random() * 100,
+            size: 2 + Math.random() * 3.5,
+            duration,
+            delay: -Math.random() * duration, // déjà en train de tomber à l'arrivée
+            drift: -30 + Math.random() * 60,
+            opacity: 0.45 + Math.random() * 0.5,
+          };
+        }),
+      );
+    };
+    // La neige attend que la page soit chargée : elle ne ralentit ni l'affichage ni les boutons.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      timer = setTimeout(start, 1000);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      clearTimeout(timer);
+    };
   }, [on, count]);
   if (!on) return null;
   return (

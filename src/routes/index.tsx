@@ -13,7 +13,7 @@ import {
   UniverseCircles,
   WhatsAppBand,
 } from "@/components/home-sections";
-import { fetchProofs, fetchTestimonials } from "@/lib/vitrine";
+import { fetchProofs, fetchTestimonials, fetchVerifiedTestimonialIds } from "@/lib/vitrine";
 import { fetchProducts, fetchCategories } from "@/lib/products";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 import { jsonLd } from "@/lib/json-ld";
@@ -132,6 +132,11 @@ export const Route = createFileRoute("/")({
           queryKey: ["testimonials"],
           queryFn: fetchTestimonials,
         }),
+        // Sans elle, le navigateur téléchargeait tout le client Supabase pour ce seul badge.
+        context.queryClient.ensureQueryData({
+          queryKey: ["testimonials-verified"],
+          queryFn: fetchVerifiedTestimonialIds,
+        }),
       ]);
     } catch (err) {
       console.error("[SSR Home] Failed to prefetch data:", err);
@@ -166,10 +171,19 @@ function HomePage() {
         <PerksStrip />
         <UniverseCircles categories={categories} />
       </div>
-      <NewArrivals products={products} />
-      <ScentQuizAndGifts products={products} />
-      <TrustSection />
-      <HomeFaq />
+      {/* Sous l'écran : mis en page seulement à l'approche du défilement (voir styles.css). */}
+      <div className="defer-render">
+        <NewArrivals products={products} />
+      </div>
+      <div className="defer-render">
+        <ScentQuizAndGifts products={products} />
+      </div>
+      <div className="defer-render">
+        <TrustSection />
+      </div>
+      <div className="defer-render">
+        <HomeFaq />
+      </div>
       <WhatsAppBand />
     </SiteLayout>
   );

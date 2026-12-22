@@ -249,6 +249,12 @@
   }
 }
 
+/* Bloc hors écran : le navigateur ne le met en page qu'à l'approche du défilement. */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 /* ------------------------------------------------------------------ */
 /* Fêtes (1er déc. → 6 janv., voir src/lib/festive.ts)                */
 /* ------------------------------------------------------------------ */
