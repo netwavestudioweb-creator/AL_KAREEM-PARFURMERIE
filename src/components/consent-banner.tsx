@@ -26,9 +26,17 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Mesure d'audience"
-      className="fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-50 mx-auto flex max-w-xl flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-elegant lg:bottom-6 lg:left-6 lg:right-auto lg:mx-0"
+      className="fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-50 mx-auto flex max-w-xl flex-col gap-2.5 rounded-2xl border border-border bg-card p-3.5 shadow-elegant lg:bottom-6 lg:left-6 lg:right-auto lg:mx-0 lg:gap-3 lg:p-4"
     >
-      <div className="flex flex-col gap-1">
+      {/* Mobile : version courte, pour ne pas cacher la page. */}
+      <p className="text-[13px] leading-snug text-foreground/85 lg:hidden">
+        Acceptez-vous nos cookies de statistiques (Google Analytics, Microsoft Clarity) ? Aucune
+        publicité.{" "}
+        <Link to="/confidentialite" className="font-semibold text-primary-deep underline">
+          En savoir plus
+        </Link>
+      </p>
+      <div className="hidden flex-col gap-1 lg:flex">
         <p className="font-serif text-[19px] font-medium leading-tight text-primary-deep">
           Aidez-nous à améliorer votre visite
         </p>
