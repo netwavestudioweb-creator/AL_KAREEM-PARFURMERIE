@@ -1,9 +1,10 @@
 import { useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { formatFCFA, type Product } from "@/lib/products";
-import { useCart } from "@/lib/cart";
+import { useAddItem } from "@/lib/cart";
 import { trackAddToCart } from "@/lib/analytics";
 import { toast } from "sonner";
+import { afterPaint } from "@/lib/after-paint";
 import { sitePhotoUrl } from "@/lib/site-photo";
 import { Plus } from "lucide-react";
 import { burstStars } from "@/lib/festive";
@@ -21,7 +22,7 @@ export function ProductCard({
   className?: string;
   priority?: boolean;
 }) {
-  const { addItem } = useCart();
+  const addItem = useAddItem();
   const [imgSrc, setImgSrc] = useState(sitePhotoUrl(product.image));
 
   const discount =
@@ -32,7 +33,8 @@ export function ProductCard({
   const add = (e: MouseEvent<HTMLButtonElement>) => {
     if (!product.inStock) return;
     addItem(product);
-    burstStars(e.currentTarget);
+    const button = e.currentTarget;
+    afterPaint(() => burstStars(button));
     trackAddToCart(product);
     toast.success(`${product.name} ajouté au panier`, {
       action: { label: "Voir le panier", onClick: () => (window.location.href = "/panier") },
@@ -40,7 +42,7 @@ export function ProductCard({
   };
 
   return (
-    <article className={`group relative flex h-full flex-col ${className ?? ""}`}>
+    <article className={`card-defer group relative flex h-full flex-col ${className ?? ""}`}>
       <Link
         to="/parfum/$slug"
         params={{ slug: product.slug }}
@@ -115,7 +117,7 @@ export function ProductCard({
             aria-label={
               product.inStock ? `Ajouter ${product.name} au panier` : `${product.name} épuisé`
             }
-            className="inline-flex h-10 w-full shrink-0 items-center justify-center gap-1 rounded-full bg-primary-deep pl-2.5 pr-3 text-[13px] font-semibold sm:w-auto text-primary-foreground transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground sm:h-10 sm:text-sm"
+            className="inline-flex h-10 w-full shrink-0 items-center justify-center gap-1 rounded-full bg-primary-deep pl-2.5 pr-3 text-[13px] font-semibold sm:w-auto text-primary-foreground transition-colors hover:bg-primary active:bg-primary disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground sm:h-10 sm:text-sm"
           >
             <Plus className="h-4 w-4" />
             <span>{product.inStock ? "Ajouter" : "Épuisé"}</span>

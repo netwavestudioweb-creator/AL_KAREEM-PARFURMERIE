@@ -254,6 +254,14 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 600px;
 }
+/* Cartes parfum sur mobile : hors écran, elles ne sont plus recalculées (ouvrir le menu ou les
+   filtres recalculait toute la page). Hauteur prévue : photo carrée d'une demi-largeur + textes. */
+@media (max-width: 639px) {
+  .card-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto calc(50vw + 124px);
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Fêtes (1er déc. → 6 janv., voir src/lib/festive.ts)                */

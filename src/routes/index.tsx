@@ -167,7 +167,7 @@ function HomePage() {
         <PerksStrip />
       </div>
       <SelectionGrid products={products} />
-      <div className="lg:hidden">
+      <div className="defer-render lg:hidden">
         <PerksStrip />
         <UniverseCircles categories={categories} />
       </div>

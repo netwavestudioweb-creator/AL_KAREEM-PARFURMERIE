@@ -6,6 +6,7 @@ import { useCart } from "@/lib/cart";
 import { fetchCategories, whatsappLink } from "@/lib/products";
 import { SantaHat, TwinkleStars } from "@/components/festive";
 import { festiveGreeting } from "@/lib/festive";
+import { afterPaint } from "@/lib/after-paint";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 export const GENRES = [
@@ -156,8 +157,8 @@ export function SiteHeader() {
             <div className="flex items-center lg:hidden">
               <button
                 type="button"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-secondary"
-                onClick={() => setMenuOpen(true)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-secondary active:bg-secondary"
+                onClick={() => afterPaint(() => setMenuOpen(true))}
                 aria-label="Ouvrir le menu"
               >
                 <Menu className="h-[22px] w-[22px]" />
