@@ -38,6 +38,7 @@ function AlKareemMark() {
         <img
           src="/alkareem-logo.webp"
           alt="Al Kareem Parfumerie"
+          loading="lazy"
           width={105}
           height={140}
           className="h-20 w-20 object-contain rounded-full"

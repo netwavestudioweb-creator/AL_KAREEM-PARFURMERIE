@@ -43,6 +43,7 @@ export interface Product {
   image: string; // first image or placeholder
   rawImage?: string; // original unoptimized image for fallback
   createdAt: string;
+  updatedAt: string;
 }
 
 const PLACEHOLDER =
@@ -228,6 +229,7 @@ export function toProduct(p: DbProduct, categoriesById: Map<string, Category>): 
     image: optimizedImages[0] ?? PLACEHOLDER,
     rawImage: rawImages[0],
     createdAt: p.created_at,
+    updatedAt: p.updated_at,
   };
 }
 

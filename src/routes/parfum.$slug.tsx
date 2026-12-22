@@ -28,6 +28,8 @@ import { toast } from "sonner";
 import { SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 import { jsonLd } from "@/lib/json-ld";
 import { brandOf } from "@/lib/brands";
+import { productAlt } from "@/lib/product-alt";
+import { SHARE_HEIGHT, SHARE_WIDTH, shareImageUrl } from "@/lib/product-share";
 
 export const Route = createFileRoute("/parfum/$slug")({
   loader: async ({ params, context }) => {
@@ -59,9 +61,9 @@ export const Route = createFileRoute("/parfum/$slug")({
       p?.description ||
       `${p?.name || params.slug} chez Al Kareem Parfumerie Cotonou. Commandez en ligne et faites-vous livrer au Bénin et dans la sous-région.`;
     const desc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152)}...` : rawDesc;
-    const image = p?.largeImages?.[0] ?? p?.images?.[0];
     const url = getCanonicalUrl(`/parfum/${params.slug}`);
-    const share = image && /^https?:\/\//.test(image) ? image : SITE_CONFIG.ogImageUrl;
+    // Photo du flacon en 1200×630, servie par le site (WhatsApp, Facebook…).
+    const share = p ? shareImageUrl(p) : SITE_CONFIG.ogImageUrl;
 
     const meta = [
       { title },
@@ -73,16 +75,19 @@ export const Route = createFileRoute("/parfum/$slug")({
       { property: "og:url", content: url },
       { property: "og:image", content: share },
       { property: "og:image:secure_url", content: share },
-      ...(share !== SITE_CONFIG.ogImageUrl
-        ? [
-            { property: "og:image:width", content: "900" },
-            { property: "og:image:height", content: "900" },
-          ]
-        : []),
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: String(SHARE_WIDTH) },
+      { property: "og:image:height", content: String(SHARE_HEIGHT) },
       {
         property: "og:image:alt",
-        content: p ? `${p.name} — Al Kareem Parfumerie` : SITE_CONFIG.name,
+        content: p ? productAlt(p) : SITE_CONFIG.name,
       },
+      ...(p
+        ? [
+            { property: "product:price:amount", content: String(p.price) },
+            { property: "product:price:currency", content: SITE_CONFIG.currency },
+          ]
+        : []),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: desc },
@@ -282,7 +287,7 @@ function ProductPage() {
                 <img
                   key={src}
                   src={src}
-                  alt={i === 0 ? product.name : `${product.name} — photo ${i + 1}`}
+                  alt={productAlt(product, i)}
                   width={900}
                   height={900}
                   loading={i === 0 ? "eager" : "lazy"}
@@ -336,8 +341,10 @@ function ProductPage() {
                 >
                   <img
                     src={product.images[i] ?? src}
-                    alt=""
+                    alt={productAlt(product, i)}
                     loading="lazy"
+                    width={80}
+                    height={80}
                     className="h-full w-full object-cover"
                   />
                 </button>

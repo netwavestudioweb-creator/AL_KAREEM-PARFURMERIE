@@ -172,6 +172,7 @@ export function SiteHeader() {
               <img
                 src="/alkareem-logo-120.webp"
                 alt=""
+                loading="lazy"
                 width={105}
                 height={140}
                 className="h-9 w-auto object-contain lg:h-12"

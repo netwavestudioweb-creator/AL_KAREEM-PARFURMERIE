@@ -88,7 +88,7 @@ function AboutPage() {
           <div className="relative h-[260px] lg:h-auto">
             <img
               src={boutique}
-              alt="La boutique Al Kareem à Cotonou"
+              alt="Rayons de parfums en boutique (illustration)"
               width={1200}
               height={800}
               fetchPriority="high"

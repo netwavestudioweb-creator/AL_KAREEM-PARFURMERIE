@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout";
 import { useCart } from "@/lib/cart";
-import { OG_IMAGE_META, SITE_CONFIG } from "@/lib/site-config";
+import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 import { formatFCFA, whatsappLink, WHATSAPP_NUMBER } from "@/lib/products";
 import { buildOrderMessage, type OrderMessageItem } from "@/lib/order-message";
 import { fetchLiveProducts, type LiveProductInfo } from "@/lib/catalog";
@@ -31,7 +31,9 @@ export const Route = createFileRoute("/panier")({
         name: "twitter:image",
         content: SITE_CONFIG.ogImageUrl,
       },
+      { property: "og:url", content: getCanonicalUrl("/panier") },
     ],
+    links: [{ rel: "canonical", href: getCanonicalUrl("/panier") }],
   }),
   component: CartPage,
 });
@@ -327,7 +329,8 @@ function CartPage() {
                   >
                     <img
                       src={i.image}
-                      alt=""
+                      alt={[i.name, i.volume].filter(Boolean).join(" ") + " – Al Kareem Cotonou"}
+                      loading="lazy"
                       width={84}
                       height={84}
                       className={`h-[84px] w-[84px] rounded-[10px] bg-secondary object-cover ${isUnavailable ? "opacity-50" : ""}`}
