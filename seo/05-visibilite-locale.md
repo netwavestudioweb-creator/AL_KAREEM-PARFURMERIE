@@ -35,7 +35,13 @@ le panier n'en ont pas non plus : ils sont hors index.
 - **Page Contact** : titre « Votre parfumerie à Cotonou », liens vers la boutique et 3 guides. L'accueil pointe vers elle.
 - **Pied de page** : le numéro est cliquable sur toutes les pages ; il ne l'était pas.
 
-### Horaires : à confirmer
+### Adresse, horaires et carte : confirmés le 22/12/2026
+
+Jonquet, Cotonou ; lundi – samedi 9h – 21h, dimanche sur rendez-vous uniquement ; carte possible en prévenant d'abord sur
+WhatsApp. Publiés sur le site ; à recopier à l'identique sur les fiches. Restent à fournir : repère précis, visites sur
+place, Instagram officiel, photos.
+
+### Horaires : ce qui avait été retiré
 
 Le site affichait « Lun–Sam 9h–20h, dimanche sur rendez-vous » (Contact, données Google de l'accueil, `/llms.txt`), alors
 que les horaires ne sont pas confirmés. Ils sont **retirés** : la page Contact dit d'écrire sur WhatsApp avant de passer.
@@ -55,10 +61,10 @@ quartier ou par ville non plus. Quand ces éléments existeront, ils iront sur `
 
 ## 4. Informations à demander à la patronne
 
-1. Adresse exacte : quartier, rue, repère connu. Position sur Google Maps.
+1. Quartier confirmé : Jonquet. Manquent la rue et un repère connu. Position sur Google Maps.
 2. Les clients peuvent-ils venir ? Y a-t-il une **enseigne permanente** au nom d'Al Kareem Parfumerie ?
-3. Horaires réels, dimanche et jours fériés compris.
-4. Le paiement par **carte bancaire** est-il vraiment possible ? La FAQ de l'accueil dit oui, les CGV ne le citent pas.
+3. ~~Horaires~~ : confirmés. Reste à préciser les jours fériés.
+4. ~~Carte bancaire~~ : confirmé, le client prévient d'abord sur WhatsApp.
 5. `@khadisidibehassan` est-il le compte de la boutique, ou y en a-t-il un autre (Instagram, TikTok, Facebook) ?
 6. Le compte Google qui sera propriétaire de la fiche. Il doit appartenir à la boutique.
 7. Existe-t-il déjà une fiche Google Maps au nom de la boutique ? Une seule fiche est permise.

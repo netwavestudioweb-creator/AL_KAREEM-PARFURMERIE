@@ -240,7 +240,7 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     seule est abandonnée (porte-clés avec comptes personnels TikTok/Snapchat et 3e numéro). Accroche Teriaq :
     « Un parfum neuf, sous film d'origine » (vérifiable à l'image). Sans voix, ces vidéos plafonnent vers 85–87.
 15. **22/12/2026 (SEO lot 4)** : fiche boutique JSON-LD unique (`src/lib/local-seo.ts`), fil d'Ariane sur toutes les
-    pages indexables sauf l'accueil. Adresse, horaires, GPS et lien Maps non confirmés : à remplir dans `LOCAL_INFO`
+    pages indexables sauf l'accueil. Adresse (Jonquet) et horaires (lun–sam 9h–21h, dimanche sur rendez-vous) confirmés le 22/12 ; GPS et lien Maps à remplir dans `LOCAL_INFO`
     (`src/lib/site-config.ts`), sinon rien n'est publié. Guide des fiches Google/Bing/Apple : `seo/05-visibilite-locale.md`.
 
 ## Reste à faire / idées

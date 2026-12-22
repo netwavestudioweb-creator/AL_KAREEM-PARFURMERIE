@@ -9,7 +9,7 @@ export interface OpeningHours {
   /** Format 24 h : "09:00". */
   opens: string;
   closes: string;
-  /** Texte affiché sur la page Contact, ex. « Lun – Sam · 9h – 20h ». */
+  /** Texte affiché (page Contact, pied de page, llms.txt). */
   label: string;
 }
 
@@ -25,9 +25,16 @@ export const LOCAL_INFO: {
   /** Lien « Partager » de la fiche Google Maps. */
   googleMapsUrl: string | null;
 } = {
-  streetAddress: null,
-  // « Lun–Sam 9h–20h, dimanche sur rendez-vous » était publié sans confirmation : à remettre ici si c'est exact.
-  openingHours: null,
+  // Confirmé le 22/12/2026. Repère précis encore à demander.
+  streetAddress: "Jonquet",
+  openingHours: [
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:00",
+      closes: "21:00",
+      label: "Lundi – samedi : 9h – 21h. Dimanche : sur rendez-vous uniquement.",
+    },
+  ],
   geo: null,
   googleMapsUrl: null,
 };
@@ -71,6 +78,8 @@ export const SITE_CONFIG = {
     addressCountry: "BJ",
   },
   currency: "XOF",
+  /** Carte : possible seulement si le client prévient d'abord sur WhatsApp. */
+  cardPaymentNote: "Paiement par carte possible : prévenez-nous d'abord sur WhatsApp.",
   paymentMethods: ["Espèces", "MTN MoMo", "Moov Money", "Carte bancaire"],
 };
 

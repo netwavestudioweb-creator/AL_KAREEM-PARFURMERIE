@@ -77,8 +77,8 @@ function CGV() {
           content: (
             <p>
               Le paiement s'effectue à la réception, en espèces ou par Mobile Money (MTN MoMo, Moov
-              Money). Les modalités précises sont confirmées sur WhatsApp. Aucun paiement n'est
-              demandé sur le site.
+              Money). {SITE_CONFIG.cardPaymentNote} Les modalités précises sont confirmées sur
+              WhatsApp. Aucun paiement n'est demandé sur le site.
             </p>
           ),
         },

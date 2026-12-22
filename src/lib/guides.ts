@@ -502,7 +502,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Comment payer ma commande de parfum ?",
-    a: "À la réception : en espèces, par MTN MoMo ou Moov Money. Le paiement par carte bancaire est aussi possible.",
+    a: "À la réception : en espèces, par MTN MoMo ou Moov Money. Paiement par carte possible : prévenez-nous d'abord sur WhatsApp.",
   },
   {
     q: "Je vis à l'étranger : puis-je offrir un parfum à un proche au Bénin ?",

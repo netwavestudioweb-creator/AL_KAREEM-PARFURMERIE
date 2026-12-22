@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { breadcrumbJsonLd, storeJsonLd } from "./local-seo";
 import { WHATSAPP_NUMBER } from "./products";
+import { HOME_FAQ } from "./guides";
 import { SITE_CONFIG } from "./site-config";
 
 const EMPTY = { streetAddress: null, openingHours: null, geo: null, googleMapsUrl: null };
@@ -26,6 +27,20 @@ describe("storeJsonLd", () => {
       hasMap: "https://maps.example/x",
       openingHoursSpecification: [{ dayOfWeek: ["Monday"], opens: "08:00", closes: "12:00" }],
     });
+  });
+
+  it("publie l'adresse et les horaires confirmés de la boutique", () => {
+    const store = storeJsonLd();
+    expect(store.address).toMatchObject({ streetAddress: "Jonquet", addressLocality: "Cotonou" });
+    const hours = store.openingHoursSpecification ?? [];
+    expect(hours).toHaveLength(1);
+    expect(hours[0]).toMatchObject({ opens: "09:00", closes: "21:00" });
+    expect(hours[0].dayOfWeek).toHaveLength(6);
+    expect(hours[0].dayOfWeek).not.toContain("Sunday");
+  });
+
+  it("donne la même règle de paiement par carte dans la FAQ que sur le reste du site", () => {
+    expect(HOME_FAQ.some((f) => f.a.includes(SITE_CONFIG.cardPaymentNote))).toBe(true);
   });
 
   it("garde le même numéro partout", () => {
