@@ -63,5 +63,8 @@ export function matchesBrand(p: Product, brand: Brand): boolean {
 
 /** Marque reconnue d'un parfum (pour les données structurées Google), sinon undefined. */
 export function brandOf(p: Product): Brand | undefined {
+  const name = normalizeSearch(p.name);
+  // « Mayar … by Amazon » : le nom désigne le fabricant, une marque citée dans la description n'en est pas un.
+  if (/ by /.test(name)) return BRANDS.find((b) => b.keywords.some((k) => name.includes(k)));
   return BRANDS.find((b) => matchesBrand(p, b));
 }

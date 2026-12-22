@@ -4,9 +4,9 @@ import { SiteLayout } from "@/components/layout";
 import { GUIDES } from "@/lib/guides";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 
-const TITLE = "Conseils parfum : bien choisir son parfum au Bénin | Al Kareem";
+const TITLE = "Conseils : bien choisir son parfum au Bénin | Al Kareem";
 const DESC =
-  "Les conseils de notre parfumerie de Cotonou : reconnaître un parfum original, parfums orientaux, tenue sous la chaleur, idées cadeaux, huile ou eau de parfum.";
+  "Les conseils de notre parfumerie de Cotonou : reconnaître un parfum original, parfums orientaux, tenue sous la chaleur, idées cadeaux, huile ou eau.";
 
 export const Route = createFileRoute("/conseils/")({
   head: () => ({

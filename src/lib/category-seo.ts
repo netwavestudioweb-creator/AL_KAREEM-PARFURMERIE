@@ -15,12 +15,12 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
       "Eaux de parfum authentiques à Cotonou : Lattafa, Fragrance World, Paris Corner… Commande WhatsApp, paiement à la livraison, livraison partout au Bénin.",
   },
   "huiles-concentrees": {
-    title: "Huiles parfumées concentrées à Cotonou (musc, oud) | Al Kareem",
+    title: "Huiles parfumées à Cotonou : musc, oud, ambre | Al Kareem",
     description:
       "Huiles de parfum concentrées sans alcool, longue tenue sous la chaleur : musc, oud, ambre. À Cotonou, payées à la livraison, livrées dans tout le Bénin.",
   },
   "senteurs-unisexe": {
-    title: "Parfums unisexe et orientaux à Cotonou | Al Kareem Parfumerie",
+    title: "Parfums unisexe et orientaux à Cotonou | Al Kareem",
     description:
       "Parfums unisexe et orientaux (oud, ambre, musc) à partager. Flacons authentiques à Cotonou, livraison au Bénin et dans la sous-région.",
   },
@@ -33,6 +33,11 @@ export const CATEGORY_SEO: Record<string, PageSeo> = {
     title: "Déodorants parfumés à Cotonou | Al Kareem Parfumerie",
     description:
       "Déodorants homme et femme authentiques à Cotonou. Commande sur WhatsApp, paiement à la livraison.",
+  },
+  "diffuseurs-de-parfum": {
+    title: "Diffuseurs de parfum et désodorisants à Cotonou | Al Kareem",
+    description:
+      "Diffuseurs de parfum et désodorisants pour la maison, le bureau et la voiture. Livraison à Cotonou et au Bénin, paiement à la réception.",
   },
   "coffrets-cadeaux": {
     title: "Coffrets parfum et idées cadeaux à Cotonou | Al Kareem",

@@ -24,8 +24,7 @@ export const Route = createFileRoute("/marques/$marque")({
   head: ({ params, loaderData }) => {
     const name = loaderData?.name ?? params.marque;
     const title = `Parfums ${name} à Cotonou — ${SITE_CONFIG.name}`;
-    const desc =
-      `${loaderData?.intro ?? ""} Paiement à la livraison, livraison au Bénin et dans la sous-région.`.trim();
+    const desc = `${loaderData?.intro ?? ""} Paiement à la livraison.`.trim();
     const url = getCanonicalUrl(`/marques/${params.marque}`);
     return {
       meta: [

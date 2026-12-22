@@ -62,7 +62,7 @@ Une page = un groupe de recherches. Les pages ne se concurrencent pas entre elle
 | tenue parfum, parfum qui tient longtemps, parfum chaleur | `/conseils/faire-tenir-son-parfum-chaleur` |
 | cadeau parfum, idée cadeau femme/homme bénin | `/conseils/idees-cadeaux-parfum` |
 | huile ou eau de parfum, différence eau de parfum / eau de toilette | `/conseils/huile-parfumee-ou-eau-de-parfum` |
-| « nom du parfum » + cotonou (ex. khamrah cotonou) | fiche produit `/parfum/<slug>` (titre « Nom — prix à Cotonou ») |
+| « nom du parfum » + cotonou (ex. khamrah cotonou) | fiche produit `/parfum/<slug>` (titre « Nom : prix à Cotonou ») |
 
 ## 3. Ce qui est fait dans le code (PR « feat(seo): keyword plan »)
 

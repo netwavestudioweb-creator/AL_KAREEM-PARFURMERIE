@@ -31,6 +31,7 @@ import { SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
 import { jsonLd } from "@/lib/json-ld";
 import { brandOf } from "@/lib/brands";
 import { productAlt } from "@/lib/product-alt";
+import { productDescription, productTitle } from "@/lib/product-seo";
 import { SHARE_HEIGHT, SHARE_WIDTH, shareImageUrl } from "@/lib/product-share";
 
 export const Route = createFileRoute("/parfum/$slug")({
@@ -56,13 +57,14 @@ export const Route = createFileRoute("/parfum/$slug")({
   },
   head: ({ params, loaderData }) => {
     const p = loaderData ?? null;
-    const title = p
+    // Titre Google court ; l'aperçu de partage (WhatsApp…) garde le nom et le prix.
+    const title = p ? productTitle(p) : `${params.slug} — ${SITE_CONFIG.name}`;
+    const shareTitle = p
       ? `${p.name} — ${formatFCFA(p.price)} à Cotonou | ${SITE_CONFIG.name}`
       : `${params.slug} — ${SITE_CONFIG.name}`;
-    const rawDesc =
-      p?.description ||
-      `${p?.name || params.slug} chez Al Kareem Parfumerie Cotonou. Commandez en ligne et faites-vous livrer au Bénin et dans la sous-région.`;
-    const desc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152)}...` : rawDesc;
+    const desc = p
+      ? productDescription(p)
+      : `Parfum chez ${SITE_CONFIG.name}, Cotonou. Paiement à la réception, livraison au Bénin et dans la sous-région.`;
     const url = getCanonicalUrl(`/parfum/${params.slug}`);
     // Photo du flacon en 1200×630, servie par le site (WhatsApp, Facebook…).
     const share = p ? shareImageUrl(p) : SITE_CONFIG.ogImageUrl;
@@ -71,7 +73,7 @@ export const Route = createFileRoute("/parfum/$slug")({
       { title },
       { name: "description", content: desc },
       { property: "og:site_name", content: SITE_CONFIG.name },
-      { property: "og:title", content: title },
+      { property: "og:title", content: shareTitle },
       { property: "og:description", content: desc },
       { property: "og:type", content: "product" },
       { property: "og:url", content: url },
@@ -91,7 +93,7 @@ export const Route = createFileRoute("/parfum/$slug")({
           ]
         : []),
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
+      { name: "twitter:title", content: shareTitle },
       { name: "twitter:description", content: desc },
       { name: "twitter:image", content: share },
     ];

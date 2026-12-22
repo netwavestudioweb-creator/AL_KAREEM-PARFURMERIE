@@ -15,7 +15,7 @@ export interface GuideLink {
 
 export interface Guide {
   slug: string;
-  /** Balise <title> : mot clé principal en tête, moins de 65 caractères avec la marque. */
+  /** Balise <title> : mot clé principal en tête, 60 caractères au plus avec la marque. */
   title: string;
   /** Titre visible (H1). */
   h1: string;
@@ -143,10 +143,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "faire-tenir-son-parfum-chaleur",
-    title: "Faire tenir son parfum toute la journée sous la chaleur",
+    title: "Faire tenir son parfum sous la chaleur",
     h1: "Comment faire tenir son parfum toute la journée, même sous la chaleur",
     description:
-      "Chaleur et humidité font s'évaporer le parfum. 7 gestes simples pour une meilleure tenue du parfum à Cotonou, et les parfums qui tiennent le plus longtemps.",
+      "Chaleur et humidité font s'évaporer le parfum. 7 gestes simples pour une meilleure tenue à Cotonou, et les parfums qui tiennent le plus longtemps.",
     keywords: [
       "tenue parfum",
       "parfum qui tient longtemps",
@@ -248,7 +248,7 @@ export const GUIDES: Guide[] = [
     title: "Cadeau parfum pour Noël et les fêtes à Cotonou",
     h1: "Quel parfum offrir pour Noël et les fêtes de fin d'année ?",
     description:
-      "Idées de parfums à offrir pour Noël et le Nouvel An à Cotonou : pour elle, pour lui, coffrets prêts à offrir. Parfums authentiques, livrés au Bénin, payés à la réception.",
+      "Idées de parfums à offrir pour Noël et le Nouvel An à Cotonou : pour elle, pour lui, coffrets. Livrés au Bénin, payés à la réception.",
     keywords: [
       "cadeau noel cotonou",
       "parfum cadeau noel",
@@ -315,7 +315,7 @@ export const GUIDES: Guide[] = [
     title: "Offrir un parfum au Bénin depuis l'étranger",
     h1: "Offrir un parfum à un proche au Bénin quand on vit à l'étranger",
     description:
-      "Vous vivez en France, au Canada, aux États-Unis ou ailleurs ? Offrez un parfum authentique à un proche au Bénin : commande sur WhatsApp, livraison à Cotonou et dans tout le Bénin, sans frais d'envoi international ni douane.",
+      "Vous vivez à l'étranger ? Offrez un parfum à un proche au Bénin : commande WhatsApp, livraison sur place, sans envoi international ni douane.",
     keywords: [
       "envoyer parfum bénin depuis la france",
       "offrir cadeau bénin depuis l'étranger",
@@ -379,7 +379,7 @@ export const GUIDES: Guide[] = [
     title: "Parfums livrés au Togo, Nigeria, Côte d'Ivoire…",
     h1: "Livraison de parfums authentiques en Afrique de l'Ouest",
     description:
-      "Al Kareem Parfumerie livre ses parfums authentiques depuis Cotonou au Bénin, au Togo, au Nigeria, au Niger, au Burkina Faso, en Côte d'Ivoire et au Ghana. Commande sur WhatsApp.",
+      "Parfums authentiques livrés depuis Cotonou au Togo, Nigeria, Niger, Burkina Faso, Ghana et en Côte d'Ivoire. Commande sur WhatsApp.",
     keywords: [
       "parfum original lomé",
       "parfum authentique togo",
