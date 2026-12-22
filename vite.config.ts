@@ -18,7 +18,12 @@ export default defineConfig({
       server: { entry: "server" },
     }),
     react(),
-    nitro({ defaultPreset: "cloudflare-module" }),
+    nitro({
+      defaultPreset: "cloudflare-module",
+      // Dublin : même ville que la base Supabase (eu-west-1) et plus près du Bénin. Par défaut,
+      // Vercel exécute les pages aux États-Unis et chaque requête traversait l'Atlantique.
+      vercel: { functions: { regions: ["dub1"] } },
+    }),
   ],
   build: {
     target: "esnext",

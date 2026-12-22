@@ -5,8 +5,7 @@ import {
   redirect,
   Link,
 } from "@tanstack/react-router";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
-import { z } from "zod";
+import { parseBoutiqueSearch, searchDefaults } from "@/lib/boutique-search";
 import { useQuery } from "@tanstack/react-query";
 import { SiteLayout } from "@/components/layout";
 import { ShopListing } from "@/components/shop-listing";
@@ -14,20 +13,6 @@ import { normalizeSearch } from "@/lib/catalog";
 import { fetchProducts, fetchCategories } from "@/lib/products";
 import { useMemo } from "react";
 import { OG_IMAGE_META, SITE_CONFIG, getCanonicalUrl } from "@/lib/site-config";
-
-const searchDefaults = {
-  q: "",
-  category: "",
-  promo: false,
-  sort: "nouveaute",
-};
-
-const searchSchema = z.object({
-  q: fallback(z.string(), "").default(""),
-  category: fallback(z.string(), "").default(""),
-  promo: fallback(z.boolean(), false).default(false),
-  sort: fallback(z.string(), "nouveaute").default("nouveaute"),
-});
 
 /** Supprime les paramètres hérités (ex: `max`, ancien filtre prix supprimé). */
 
@@ -44,7 +29,7 @@ const dropLegacyParams = ({
 };
 
 export const Route = createFileRoute("/boutique/")({
-  validateSearch: zodValidator(searchSchema),
+  validateSearch: parseBoutiqueSearch,
   search: { middlewares: [dropLegacyParams, stripSearchParams(searchDefaults)] },
   head: () => ({
     meta: [

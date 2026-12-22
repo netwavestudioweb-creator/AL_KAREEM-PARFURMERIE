@@ -4,6 +4,7 @@ import { formatFCFA, type Product } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { trackAddToCart } from "@/lib/analytics";
 import { toast } from "sonner";
+import { sitePhotoUrl } from "@/lib/site-photo";
 import { Plus } from "lucide-react";
 import { burstStars } from "@/lib/festive";
 import { productAlt } from "@/lib/product-alt";
@@ -21,7 +22,7 @@ export function ProductCard({
   priority?: boolean;
 }) {
   const { addItem } = useCart();
-  const [imgSrc, setImgSrc] = useState(product.image);
+  const [imgSrc, setImgSrc] = useState(sitePhotoUrl(product.image));
 
   const discount =
     product.oldPrice && product.oldPrice > product.price

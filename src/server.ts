@@ -84,11 +84,12 @@ const SECURITY_HEADERS: Record<string, string> = {
   "content-security-policy": CONTENT_SECURITY_POLICY,
 };
 
-// Pages publiques mises en cache 60 s sur le CDN, puis resservies pendant leur
+// Pages publiques mises en cache 60 s sur le CDN, puis resservies (jusqu'à 24 h) pendant leur
 // rafraîchissement en arrière-plan : réponse quasi instantanée pour la plupart des
 // visites. Le HTML ne contient aucune donnée personnelle (panier et session admin
-// vivent dans le navigateur). Une modification dans l'admin apparaît sous ~1 min.
-const PUBLIC_PAGE_CACHE = "public, max-age=0, s-maxage=60, stale-while-revalidate=600";
+// vivent dans le navigateur). Une modification dans l'admin apparaît sous ~1 min, au pire à la
+// deuxième visite d'une page peu vue ; le navigateur relit de toute façon prix et stock.
+const PUBLIC_PAGE_CACHE = "public, max-age=0, s-maxage=60, stale-while-revalidate=86400";
 const NO_CDN_CACHE_PREFIXES = ["/admin", "/reset-password", "/avis", "/_serverFn", "/api"];
 
 function isCacheablePage(request: Request, response: Response): boolean {

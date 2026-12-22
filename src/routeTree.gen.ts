@@ -34,6 +34,7 @@ import { Route as ConseilsIndexRouteImport } from './routes/conseils.index'
 import { Route as ConseilsSlugRouteImport } from './routes/conseils.$slug'
 import { Route as MarquesMarqueRouteImport } from './routes/marques.$marque'
 import { Route as ParfumSlugRouteImport } from './routes/parfum.$slug'
+import { Route as PhotosSplatRouteImport } from './routes/photos.$'
 import { Route as AdminProduitsIdRouteImport } from './routes/admin/produits.$id'
 import { Route as AdminProduitsNouveauRouteImport } from './routes/admin/produits.nouveau'
 import { Route as ApiPushNewOrderRouteImport } from './routes/api.push.new-order'
@@ -165,6 +166,11 @@ const ParfumSlugRoute = ParfumSlugRouteImport.update({
   path: '/parfum/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhotosSplatRoute = PhotosSplatRouteImport.update({
+  id: '/photos/$',
+  path: '/photos/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminProduitsIdRoute = AdminProduitsIdRouteImport.update({
   id: '/produits/$id',
   path: '/produits/$id',
@@ -214,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/conseils/$slug': typeof ConseilsSlugRoute
   '/marques/$marque': typeof MarquesMarqueRoute
   '/parfum/$slug': typeof ParfumSlugRoute
+  '/photos/$': typeof PhotosSplatRoute
   '/admin/': typeof AdminIndexRoute
   '/boutique/': typeof BoutiqueIndexRoute
   '/conseils/': typeof ConseilsIndexRoute
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/conseils/$slug': typeof ConseilsSlugRoute
   '/marques/$marque': typeof MarquesMarqueRoute
   '/parfum/$slug': typeof ParfumSlugRoute
+  '/photos/$': typeof PhotosSplatRoute
   '/admin': typeof AdminIndexRoute
   '/boutique': typeof BoutiqueIndexRoute
   '/conseils': typeof ConseilsIndexRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/conseils/$slug': typeof ConseilsSlugRoute
   '/marques/$marque': typeof MarquesMarqueRoute
   '/parfum/$slug': typeof ParfumSlugRoute
+  '/photos/$': typeof PhotosSplatRoute
   '/admin/': typeof AdminIndexRoute
   '/boutique/': typeof BoutiqueIndexRoute
   '/conseils/': typeof ConseilsIndexRoute
@@ -312,6 +321,7 @@ export interface FileRouteTypes {
     | '/conseils/$slug'
     | '/marques/$marque'
     | '/parfum/$slug'
+    | '/photos/$'
     | '/admin/'
     | '/boutique/'
     | '/conseils/'
@@ -343,6 +353,7 @@ export interface FileRouteTypes {
     | '/conseils/$slug'
     | '/marques/$marque'
     | '/parfum/$slug'
+    | '/photos/$'
     | '/admin'
     | '/boutique'
     | '/conseils'
@@ -375,6 +386,7 @@ export interface FileRouteTypes {
     | '/conseils/$slug'
     | '/marques/$marque'
     | '/parfum/$slug'
+    | '/photos/$'
     | '/admin/'
     | '/boutique/'
     | '/conseils/'
@@ -403,6 +415,7 @@ export interface RootRouteChildren {
   ConseilsSlugRoute: typeof ConseilsSlugRoute
   MarquesMarqueRoute: typeof MarquesMarqueRoute
   ParfumSlugRoute: typeof ParfumSlugRoute
+  PhotosSplatRoute: typeof PhotosSplatRoute
   BoutiqueIndexRoute: typeof BoutiqueIndexRoute
   ConseilsIndexRoute: typeof ConseilsIndexRoute
   ApiPushNewOrderRoute: typeof ApiPushNewOrderRoute
@@ -587,6 +600,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParfumSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/photos/$': {
+      id: '/photos/$'
+      path: '/photos/$'
+      fullPath: '/photos/$'
+      preLoaderRoute: typeof PhotosSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/produits/$id': {
       id: '/admin/produits/$id'
       path: '/produits/$id'
@@ -669,6 +689,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConseilsSlugRoute: ConseilsSlugRoute,
   MarquesMarqueRoute: MarquesMarqueRoute,
   ParfumSlugRoute: ParfumSlugRoute,
+  PhotosSplatRoute: PhotosSplatRoute,
   BoutiqueIndexRoute: BoutiqueIndexRoute,
   ConseilsIndexRoute: ConseilsIndexRoute,
   ApiPushNewOrderRoute: ApiPushNewOrderRoute,
