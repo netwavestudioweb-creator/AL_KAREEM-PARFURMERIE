@@ -181,7 +181,11 @@ function ContactPage() {
             <InfoRow
               icon={MapPin}
               title="Cotonou, Bénin"
-              desc={LOCAL_INFO.streetAddress ?? "Adresse précise sur demande WhatsApp"}
+              desc={
+                LOCAL_INFO.streetAddress
+                  ? `${LOCAL_INFO.streetAddress}. Repère précis sur demande WhatsApp.`
+                  : "Adresse précise sur demande WhatsApp"
+              }
             />
             <InfoRow
               icon={Clock}
@@ -199,7 +203,7 @@ function ContactPage() {
             <InfoRow
               icon={Wallet}
               title="Paiement à la réception"
-              desc="Espèces, MTN MoMo, Moov Money"
+              desc={`Espèces, MTN MoMo, Moov Money. ${SITE_CONFIG.cardPaymentNote}`}
             />
           </section>
 

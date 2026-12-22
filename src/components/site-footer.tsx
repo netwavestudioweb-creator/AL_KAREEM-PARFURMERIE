@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { BRANDS } from "@/lib/brands";
 import { GUIDES } from "@/lib/guides";
-import { Instagram, MessageCircle, Phone, MapPin } from "lucide-react";
+import { Clock, Instagram, MessageCircle, Phone, MapPin } from "lucide-react";
 import { whatsappLink } from "@/lib/products";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { LOCAL_INFO, SITE_CONFIG } from "@/lib/site-config";
 
 export function SiteFooter() {
   return (
@@ -97,8 +97,14 @@ export function SiteFooter() {
           </div>
           <ul className="space-y-3 text-sm opacity-90">
             <li className="flex items-start gap-2">
-              <MapPin className="h-4 w-4 mt-0.5 shrink-0" /> Cotonou, Bénin
+              <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
+              {LOCAL_INFO.streetAddress ? `${LOCAL_INFO.streetAddress}, ` : ""}Cotonou, Bénin
             </li>
+            {LOCAL_INFO.openingHours?.map((h) => (
+              <li key={h.label} className="flex items-start gap-2">
+                <Clock className="h-4 w-4 mt-0.5 shrink-0" /> {h.label}
+              </li>
+            ))}
             <li>
               <a href={`tel:${SITE_CONFIG.phone}`} className="flex items-start gap-2">
                 <Phone className="h-4 w-4 mt-0.5 shrink-0" /> {SITE_CONFIG.phoneDisplay}
