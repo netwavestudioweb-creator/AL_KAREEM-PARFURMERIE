@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Parfumerie d'exception à Cotonou, Bénin. Collection de parfums, huiles et coffrets authentiques. Commande WhatsApp, livraison au Bénin et dans la sous-région.",
+          "Parfumerie à Cotonou, Bénin : parfums, huiles et coffrets authentiques. Commande WhatsApp, paiement à la réception, livraison au Bénin et sous-région.",
       },
       { property: "og:title", content: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}` },
       {

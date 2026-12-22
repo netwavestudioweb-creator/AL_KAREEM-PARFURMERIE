@@ -33,7 +33,7 @@ export const Route = createFileRoute("/boutique/")({
   search: { middlewares: [dropLegacyParams, stripSearchParams(searchDefaults)] },
   head: () => ({
     meta: [
-      { title: "Boutique de parfums à Cotonou — Femme, Homme, Huiles | Al Kareem" },
+      { title: "Boutique de parfums à Cotonou : femme, homme | Al Kareem" },
       {
         name: "description",
         content:
