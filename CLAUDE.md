@@ -49,7 +49,7 @@ Le projet utilise une architecture résiliente avec une hiérarchie stricte à 3
 
 | Priorité               | Plateforme / Projet                             | Rôle                                         | Description                                                                                                                                                                              |
 | ---------------------- | ----------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1er (Principal)**    | **Supabase Principal** (`dnakohzxqxpnqfopxtni`) | **Base primaire de production**              | Compte personnel de la marque. Source de vérité contenant les 96 produits, 7 catégories, avis clients, preuves d'authenticité et comptes admin. Requêtée en priorité absolue par Vercel. |
+| **1er (Principal)**    | **Supabase Principal** (`dnakohzxqxpnqfopxtni`) | **Base primaire de production**              | Compte personnel de la marque. Source de vérité contenant le catalogue (106 produits au 24/12/2026), 7 catégories, avis clients, preuves d'authenticité et comptes admin. Requêtée en priorité absolue par Vercel. |
 | **2ème (Secours N°1)** | **Neon** (`neon.tech`)                          | **1ère base de secours & Miroir PostgreSQL** | Base PostgreSQL indépendante hors de l'écosystème Supabase. Miroir complet du catalogue synchronisé automatiquement (chaque nuit et sur demande).                                        |
 | **3ème (Secours N°2)** | **Supabase Lovable** (`zoagwbhgpaslyjjsdnnv`)   | **Secours d'urgence (Failover)**             | Deuxième base de secours de réserve en cas de rupture des deux premières. Le client (`client.ts`) peut basculer dessus de façon transparente.                                            |
 
@@ -128,13 +128,23 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   Le propriétaire a autorisé Claude à fusionner lui-même.
 - Vérifier un déploiement via les statuts GitHub deployments ou Vercel (les URL de preview renvoient 302 : SSO).
 - Messages de commit en anglais, conventionnels (`feat:`, `fix:`…). Interface et textes du site en français.
-- Aucune modification de base sans accord explicite.
+- Aucune modification de base sans accord explicite. Avant toute requête SQL, vérifier que c'est la bonne base :
+  référence du projet + `select count(*) from products`.
+- Textes des fiches produits : certains viennent peut-être de la patronne → demander avant de les changer.
+- Les secrets GitHub sont ajoutés par le client lui-même (Claude Code bloque leur écriture).
+- Previews Vercel : clé Supabase refusée (constaté le 22/12) → tester en local les pages qui lisent la base.
+- Dépôt **public** : ne jamais écrire ici de montants de prestation, de mots de passe ni de clés.
 - Dossier de travail : le clone principal est sur `feat/refonte-2027-prototypes` avec des fichiers non commités
-  (prototypes 2027, migration `least_privilege_grants`) : ne pas y toucher. Les PR des fêtes partent d'un
-  worktree séparé `../alkareem-fetes` (créé depuis `origin/main`, serveur local « fetes » sur le port 3002).
+  (prototypes 2027, migration `least_privilege_grants`) : ne pas y toucher. Travailler dans un
+  worktree séparé créé depuis `origin/main` : `../alkareem-seo` (SEO), `.claude/worktrees/seo-lot-4-ddaefb` (lot 4),
+  `alkareem-fetes/` (fêtes, port 3002 ; dossier déplacé dans le clone principal, git le croit « prunable » :
+  ne pas lancer `git worktree prune`).
 - Vérifier un changement visible : Playwright en Python (déjà installé) sur `localhost:3002` puis sur le site
   en ligne, à 320/360/375/390/412/1280 px.
 - Toujours répondre au client en français simple.
+- **Ton des textes et vidéos** (consigne de Khadidja, 22/12) : vouvoyer les clients et parler en équipe (« nous »).
+  Elle peut se présenter (« je suis Khadidja »), puis passe au « nous ».
+- `src/assets/boutique.jpg` est générée par IA : ne pas la présenter comme la vraie boutique.
 
 ### Visuels et IA (marketing)
 
@@ -177,11 +187,17 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   Flow = animation ; ChatGPT = textes et légendes ; Arena = comparaison à l'aveugle ; HyperFrames = montage.
   Chaque vidéo est notée sur **100** (accroche 15, clarté 15, crédibilité 15, français/voix 10, image 10, rythme 10,
   marque 10, appel à l'action 10, lisibilité 5) par un agent Claude qui ne l'a pas faite (+ Gemini, ChatGPT, Arena) :
-  ≥ 85 on publie, 70–84 on corrige, < 70 on refait ; veto : anglais, réplique inventée, faux flacon, main
+  **seuil fixé par le client le 22/12 : publication au-dessus de 70/100, et seulement avec son accord explicite**
+  (l'ancienne règle « ≥ 85 » est remplacée) ; un juré Claude seul note trop haut, il faut un jury externe ; veto : anglais, réplique inventée, faux flacon, main
   déformée, faux témoignage, info fausse. Notes dans `TAFF 11-12-26/notes-jury/`.
 - **Pas de faux témoignage** : aucune personne générée par IA ne dit « j'ai acheté » ; vidéos IA marquées « Mise en
   scène » / contenu IA. Éviter les marques « inspirées de » (Fragrance World, ex. Ophylia) quand le message parle de
   contrefaçon ; ne jamais mettre une citation dans la bouche de Khadidja sans qu'elle l'ait dite.
+- **Formules écartées faute de preuve** : « 100 % authentique », « Stock limité », « Livraison garantie avant Noël »,
+  « Livraison 24 h », « Code lot vérifié ».
+- **Goûts du client pour les vidéos** : vraie mise en scène de réalisateur, histoire qui avance, fête visible dès le
+  début, pas de personnages tous habillés aux couleurs de la marque. Repères : accroche en 3 s, marque dans les
+  5 premières secondes, message au son et à l'écrit, 15–30 s pour une pub payante.
 
 ## Historique
 
@@ -209,7 +225,9 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 11. **11/12/2026** : premier essai de la pub « L'accolade » jugé raté par le client (anglais, répliques inventées,
     visages changeants, plans répétitifs). Recherche par 5 experts IA (personnages, réalisation, lumière, voix,
     outils) → guide `guide-video-ia-accolade.md` et dossier de réalisation `scenario-realisateur-accolade.md`
-    (14 plans, ≈ 46 s, Sèna et Koffi), en attente de la validation du client.
+    (réécrit depuis : **version 4 « On vous sent »**, 45 s + versions 30 s et 15 s, Sèna, Koffi et Afi ; versions 1 à 3
+    refusées, v4 sans réponse). Plans B à F générés dans Flow (50 crédits) jugés mauvais. Pub remplacée depuis par
+    « Le cadeau qui se remarque ».
 12. **12–15/12/2026** : 4 affiches des fêtes finalisées sans nouvelle IA (`TAFF 11-12-26/finales/`, sources HTML
     dans `sources/`) : coffrets passés du violet au bordeaux, vrais produits (9PM Elixir, Cream Velvet, Ophylia,
     Fakhar) à la place des flacons inventés, un vœu unique « Joyeuses fêtes ! », « Commandez sur WhatsApp »,
@@ -219,8 +237,8 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     dans le JSON-LD (#37), icônes carrées (#38). Dossiers vidéo : `film-cadeau-qui-se-remarque-FINAL.md`
     (30 s, 7 plans Flow, 70 crédits + 30 de réserve), `videos-ugc-FINAL.md` (6 UGC : 3 vraies personnes,
     3 IA sans faux témoignage), `plan-video-aujourdhui.md`. Vidéo « Khadidja » 30 s montée dans HyperFrames
-    (`TAFF 11-12-26/video-khadidja/`, rendus `AlKareem_Khadidja_30s_v1…v4.mp4`) : notée 64 → 77 → 82/100 par le
-    juré Claude, sans veto ; v4 = image finale, **sans son**.
+    (`TAFF 11-12-26/video-khadidja/`, rendus `AlKareem_Khadidja_30s_v1…v4.mp4`) : v1 à v3 notées 64 → 77 → 82/100 par
+    le juré Claude, sans veto ; v4 = image finale **sans son**, jamais notée.
 13. **16–17/12/2026** : la boutique a envoyé 6 vraies vidéos (9:16, 720×1280), copiées dans
     `TAFF 11-12-26/rushes-boutique/rush-0…5.mp4` (planche `planches/toutes.jpg`) : rush-0 (32 s) coffret cadeau
     Ameerat Al Arab + brume emballé avec ruban (**chanson en fond : couper le son**) ; rush-1 (17 s) sac Al Kareem
@@ -233,35 +251,50 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     le vérifie ou le trouve lui-même. Vérifié en ligne : Cream Velvet = Khadlaj (2025), Teriaq = Lattafa (2024,
     unisexe). 3 vidéos courtes montées avec les rushes (son coupé, habillage texte, carte WhatsApp) dans
     `TAFF 11-12-26/ugc-coffret`, `ugc-teriaq`, `ugc-sac` → `AlKareem_ugc-*.mp4` (18 s, 28,5 s, 21 s), générées
-    par un script réutilisable (voir le projet `ugc-*/index.html`). Fiches Google Maps / Bing reportées à la
+    par un script `gen_ugc.py`, resté dans un dossier temporaire
+    (`%LOCALAPPDATA%\Temp\claude\s\185366970083\scratchpad\`, peut disparaître). Fiches Google Maps / Bing reportées à la
     semaine du 21/12 ; affiches « Bonne année » déjà prêtes côté client.
-    Après 4 tours de jury : **2 vidéos finales publiables (85/100 chacune, sans veto)** :
+    Après 4 tours de jury : 2 vidéos notées 85/100 par le seul juré Claude (**dépassé, voir le point 17**) :
     `AlKareem_ugc-coffret_v5.mp4` (15,6 s, coffret + sac) et `AlKareem_ugc-teriaq_v4.mp4` (17,4 s). La vidéo du sac
     seule est abandonnée (porte-clés avec comptes personnels TikTok/Snapchat et 3e numéro). Accroche Teriaq :
     « Un parfum neuf, sous film d'origine » (vérifiable à l'image). Sans voix, ces vidéos plafonnent vers 85–87.
 15. **22/12/2026 (SEO lot 4)** : fiche boutique JSON-LD unique (`src/lib/local-seo.ts`), fil d'Ariane sur toutes les
     pages indexables sauf l'accueil. Adresse (Jonquet) et horaires (lun–sam 9h–21h, dimanche sur rendez-vous) confirmés le 22/12 ; GPS et lien Maps à remplir dans `LOCAL_INFO`
     (`src/lib/site-config.ts`), sinon rien n'est publié. Guide des fiches Google/Bing/Apple : `seo/05-visibilite-locale.md`.
+    PR #49, puis #50 (adresse, horaires, règle du paiement par carte).
+16. **22/12/2026 (SEO lots 1 à 3 et cookies)**, rapports dans `seo/` : textes alternatifs, images, sitemap, aperçu de
+    partage (#44) ; vitesse mobile (#45) et réactivité (#46 : accueil 168/176 ms, fiche 104/72, catégorie 160/336 sur
+    téléphone lent simulé, objectif 200) ; titres (≤ 60) et descriptions (≤ 155) Google générés par
+    `src/lib/product-seo.ts` (#47, titres trop longs : 90 → 0) ; bannière cookies mobile 27 % → 16 % de l'écran (#48).
+    9 descriptions corrigées en base via `/admin`, avec accord. **Décisions du client** : pas de frais de livraison sur
+    le site (réglés sur WhatsApp) ; fiches Asad élixir et Ophylia (100 ml) laissées telles quelles.
+17. **22/12/2026 (vidéos avec voix)** : vocaux de Khadidja reçus et montés, dossier
+    `C:\Users\HP\Downloads\AlKareem-videos-voix-2026-12-22` (montages dans `projets/`). Versions actuelles :
+    `AlKareem_ugc-coffret_v8.mp4` (12,8 s), `AlKareem_ugc-teriaq_v7.mp4` (11,5 s), `AlKareem_Khadidja_25s_v5.mp4`.
+    Jury externe (Gemini avec le son + 2 IA d'Arena sur images) : coffret 42 → **63**, Teriaq 45 → **60**, Khadidja
+    **55** → aucune n'atteint 70, rien n'a été publié. Reproches : pas de prix, authenticité dite mais pas montrée, fins
+    trop longues. Musique composée par script (« Vive le vent », domaine public ; rythme original). Selon le client,
+    Khadidja accepte l'envoi de sa vidéo à Gemini et Arena (où elle peut devenir publique).
+18. **24/12/2026** : ce mémo mis à jour à partir de toutes les conversations du projet.
 
 ## Reste à faire / idées
 
-**En cours (état au 17/12/2026)**
+**En cours (état au 24/12/2026)**
 
-1. **Attendu du client : le vocal de ~20 s de Khadidja** (seule chose qu'il fournira ; texte dans
-   `plan-video-aujourdhui.md`, vocal WhatsApp). Dès réception : vidéo « Khadidja » 30 s en v5 → nettoyer la voix,
-   la caler pour qu'elle réponde à la question dès 3,3 s, sous-titres mot à mot dans la bande du bas
-   (~1400–1650 px), 2–3 s des rushes (coffret, Teriaq) son coupé, musique libre de droits ; jury ≥ 85 ; version
-   15 s. La même voix peut ensuite être posée sur les 2 vidéos courtes (gain de points « Français et voix »).
-2. **À publier par le client** : `AlKareem_ugc-coffret_v5.mp4` et `AlKareem_ugc-teriaq_v4.mp4` (85/100) sur TikTok,
-   Reels, Shorts, Facebook et statut WhatsApp, avec une musique de la bibliothèque de l'appli et « Al Kareem
-   Parfumerie » dans le titre/la légende. Facultatif : faire noter par Gemini, ChatGPT et Arena (jury complet).
-3. **Semaine du 21/12** : fiches Google Maps / Bing / Apple (voir « Visibilité »).
+1. **Vidéos** : ne publier aucune version actuelle (toutes sous 70/100). Pour les améliorer, attendu du client : prix
+   et contenu exact du coffret (parfum 100 ml, 2 sprays, 1 porte-clés ?) et 10 s filmées à la lumière du jour
+   (vérification du flacon, puis un spray). Khadidja v5 : à refaire.
+2. **Teriaq (Lattafa)** : pas de publication avant sa mise en vente sur le site (prix, stock et photo attendus).
+3. **Fiches Google / Bing / Apple** (voir « Visibilité ») ; attendu de la boutique : repère précis à Jonquet, visites
+   possibles ou non, Instagram officiel, photos de la devanture ; puis GPS et lien Maps dans `LOCAL_INFO`.
 4. **Le 7/01/2027** : retrait des visuels de fêtes (`retrait-fetes-2027.md`). Affiches « Bonne année » : prêtes
    côté client.
+5. **Vitesse** : remesurer l'affichage principal de l'accueil (1,8 à 6,7 s selon l'essai, objectif 2,5 s) ; vérifier en
+   ligne la bannière cookies sur la fiche produit et sur ordinateur.
 
 **Règles pour la suite**
 
-- Ne plus attendre d'autres éléments ni confirmations du client : vérifier en ligne ou s'en tenir à ce qui est
+- En dehors des éléments attendus ci-dessus, ne pas attendre de confirmations du client : vérifier en ligne ou s'en tenir à ce qui est
   **déjà publié sur le site** (flacons vérifiés avant la vente, paiement à la réception, livraison) et à ce qui se
   voit à l'image ; ne rien inventer. Ne pas nommer un produit qui n'est pas au catalogue sans le vérifier.
 - Rush-5 (cliente) non utilisable sans son accord écrit ; porte-clés de rush-1 à ne pas montrer (comptes
@@ -271,7 +304,12 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 
 - Film « Le cadeau qui se remarque » : test du français réussi (P8) ; suite = P6, P7, P3 (30 crédits, **accord du
   client à demander**), puis P4, P1, P5 ; image de Sèna tirée de P8 comme référence pour garder le visage.
-- Ajouter le Teriaq (Lattafa) au catalogue du site (la vidéo dit « Disponible sur WhatsApp »).
+- Coffret filmé (rush-0) : marque ASDAAF « Ameerat Al Arab », alors que la fiche du site dit Lattafa → vérifier avant
+  de nommer le produit.
+- Affiche « femme au cadeau » (`TAFF 11-12-26/finales/`) : montre Ophylia (Fragrance World), à éviter avec un message
+  sur la contrefaçon.
+- Drive « Sauvegarde Claude » : 3 scripts UGC (personne filmée + accord écrit) et 3 motion (sans tournage) ; à passer
+  au « vous » et à nettoyer de « 100 % authentiques ». Les vidéos du 22/12 n'y sont pas (trop lourdes).
 
 **Visibilité (priorité n°1)**
 
@@ -284,8 +322,12 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 
 **Autres**
 
-- Automatisation continue : mettre en place un workflow GitHub Actions de synchronisation quotidienne vers Neon et Lovable (nécessite le secret `NEON_DATABASE_URL`).
-- Pub V9 : ajouter musique/voix off ; remplacer la scène « avis » par un vrai avis publié ; offre du moment,
+- Synchronisation quotidienne des bases : **en place** (`.github/workflows/db-sync.yml`, `scripts/sync-databases.mjs`,
+  secret `NEON_DATABASE_URL` présent ; exécutions réussies vérifiées du 15 au 23/12).
+- Idées de l'audit du 12/11 (à revérifier avant d'agir) : catégorie Coffrets presque vide, page « Offres » vide,
+  fiches pauvres (notes olfactives, tenue), genre deviné par mots-clés (`catalog.ts`), avis absents des fiches,
+  visuels de catégories générés par IA. Maquettes « Nuit dorée » (Noël, options cadeau) : proposées, non réalisées.
+- Pub V9 : ajouter musique/voix off (celle de la V8 ne colle plus au montage) ; remplacer la scène « avis » par un vrai avis publié ; offre du moment,
   compte Instagram de la marque ; versions 15 s, 6 s et 4:5.
 - Annuaires (GoAfrica…), lien du site dans toutes les bios, Search Console ; acheter `alkareemparfumerie.com`
   (orthographe correcte) en redirection.
@@ -293,8 +335,11 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   remarque » ; à reprendre plus tard si le client le souhaite.
 - À confirmer avec la cliente : moyen de paiement pour la diaspora (la page dit « à convenir sur WhatsApp ») ;
   données légales (RCCM, IFU, responsable) et textes cookies/politiques proposés dans
-  `marketing-fetes-2026/propositions-site.md` ; ajouter « pour homme et femme » à 9 descriptions (base).
-- Corrections de données en base (avec accord) : coquille « profuits » dans une légende de preuve, noms en
+  `marketing-fetes-2026/propositions-site.md` ; ajouter « pour homme et femme » à 9 descriptions (base, non tranché) :
+  Khamrah/Qahwa/Dukhan, Khamrah Waha, Badee Al Oud, Oud Mood, Musamam White, Prive Saffron, Qaed Al Fursan,
+  Ameerat Al Oud, Musc Al Tahara.
+- Corrections de données en base (avec accord) : coquille « profuits » dans une légende de preuve
+  (`authenticity_proofs`, accord donné, pas encore corrigée), noms en
   minuscules (« Intense man by fragrance world », « Eternal vanille »).
-- PR #22 (page `/fetes`) toujours ouverte.
+- PR #22 (page `/fetes`) toujours ouverte au 24/12 ; fermeture conseillée, à décider par le client.
 - Règle de limitation de débit dans le pare-feu Vercel ; déconnecter GitHub dans Lovable.
