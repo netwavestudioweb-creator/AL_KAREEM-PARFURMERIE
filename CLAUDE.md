@@ -199,6 +199,28 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   début, pas de personnages tous habillés aux couleurs de la marque. Repères : accroche en 3 s, marque dans les
   5 premières secondes, message au son et à l'écrit, 15–30 s pour une pub payante.
 
+### Vidéos en motion design par code (méthode actuelle, depuis le 24/12/2026)
+
+- **Point de départ : le skill `pub-motion-3d`** (`~/.claude/skills/pub-motion-3d/`, sur le PC du client, hors dépôt) :
+  modèle, exemples, recettes, pièges, voix et son, études TikTok et mondiales. Tout est calculé image par image
+  (`window.seek(t)`, Chrome sans fenêtre, puis ffmpeg), 1080×1920 à 30 images/s ; musique et bruitages par script.
+- **Deux familles** : la **3D** (three.js), jugée « sublime » par le client, et **dix styles 2D** (canvas), bien plus
+  légers (22 à 71 s de calcul pour 10 s de vidéo). Le 25/12, le client a demandé d'arrêter la 3D après « 5 Lattafa » et
+  « 12 h 46 » et de tester un autre style.
+- **Les dix styles 2D** (`exemples/styles-2d/` du skill) : 1 affiche, 2 papier découpé, 3 mots qui bougent, 4 un seul
+  trait, 5 collage photo, 6 lumière, 7 particules, 8 ville miniature, 9 zoom infini, 10 dessin animé. Avis de Claude :
+  5 d'abord (vraie photo du flacon), puis 10 (histoire), puis 6 (luxe, mais il faut une photo plus grande).
+- **Voix** : féminine, « Cleo » (Google AI Studio), jamais mélangée avec celle de Khadidja. Claude ne peut pas écouter :
+  vérifier par transcription, puis faire écouter les noms des parfums au client.
+- **Demandes du client** : pas de sous-titres ni d'ondes audio à l'écran ; vrais écrans et vrais boutons du site, jamais
+  un bouton inventé ; vrais produits, prix et stock revérifiés sur le site ; il veut voir la vidéo **entière** avant de
+  valider un scénario ; pas de personnages figés.
+- S'inspirer d'autres vidéos (rythme, idée, transition) sans copier leurs images, leur son ni leur texte.
+- **Le PC a 8 Go de mémoire** : un seul calcul lourd à la fois, aucun test pendant un rendu. Blender écarté (trop lourd
+  pour ce PC) ; Cavalry (gratuit) reste à essayer.
+- Livraison : viser −14 LUFS et des crêtes sous −1 dBFS, contrôler une planche d'images, garder une copie légère pour
+  WhatsApp (`legeres/`).
+
 ## Historique
 
 1. **Octobre 2026** : Audit, puis refonte complète validée sur maquettes (boutique d'abord, inspiration e-commerce US) :
@@ -275,21 +297,38 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     **55** → aucune n'atteint 70, rien n'a été publié. Reproches : pas de prix, authenticité dite mais pas montrée, fins
     trop longues. Musique composée par script (« Vive le vent », domaine public ; rythme original). Selon le client,
     Khadidja accepte l'envoi de sa vidéo à Gemini et Arena (où elle peut devenir publique).
-18. **24/12/2026** : ce mémo mis à jour à partir de toutes les conversations du projet.
+18. **24/12/2026** : ce mémo mis à jour à partir de toutes les conversations du projet (PR #51, fusionnée).
+19. **24–25/12/2026 (motion design)** : vidéos sans tournage dans `AlKareem-videos-voix-2026-12-22` (même dossier qu'au
+    point 17) : essai Khamrah v1, « Un parfum pour ma femme » v2, « Notre boutique a deux portes » v4,
+    `AlKareem_motion-5-lattafa_v2.mp4` (28 s), `AlKareem_motion-12h46_v2.mp4` (39 s). Les deux dernières finissent par
+    « Al Kareem vous souhaite de très bonnes fêtes ». Aucune n'est notée par le jury ni publiée.
+    « 5 Lattafa à 13 000 F ou moins » : prix et stock relevés sur le site le 25/12 (Qaed Al Fursan Unlimited 11 000 F ;
+    Hayaati, Hayaati Florence et Hayaati Gold Elixir 12 000 F ; Asad Zanzibar 13 000 F).
+    « 12 h 46 » : flacon vide, recherche Google, vrai site, WhatsApp, livraison le lendemain, rendez-vous le samedi.
+    Essais UGC animés « introuvable » (v1 à v6) et « famille » (v1, v2) dans le même dossier.
+20. **25/12/2026 (recherches et exemples)** : cours YouTube, TikTok et tour du monde du motion design ; rapports dans
+    `C:\Users\HP\Downloads\Motion-Benin` (`CE-QUE-J-AI-APPRIS.md`, `MOTION-DESIGN-DANS-LE-MONDE.md`) et dans le skill.
+    Dix exemples de 10 s, un par style 2D, avec Asad Zanzibar : `styles-10s/01-affiche.mp4` à `10-dessin-anime.mp4`
+    (musique et bruitages, sans voix, non notés).
 
 ## Reste à faire / idées
 
-**En cours (état au 24/12/2026)**
+**En cours (état au 25/12/2026)**
 
-1. **Vidéos** : ne publier aucune version actuelle (toutes sous 70/100). Pour les améliorer, attendu du client : prix
+1. **Motion design** : le client choisit un des dix styles 2D → en faire une vraie pub Al Kareem avec la voix Cleo.
+   « 5 Lattafa » et « 12 h 46 » : à faire noter (Gemini, Arena, où elles peuvent devenir publiques : accord à demander),
+   puis à publier **avant le 6 janvier** si > 70/100 et avec son accord ; revérifier ce jour-là prix, stock et position
+   Google. Autres idées proposées : « Il est entré, tout le monde s'est retourné », « La lumière fait le parfum »,
+   « Ça sent quoi ? », « Lequel est pour vous ? », « Avant d'arriver chez vous », « Le parfum du moment ».
+2. **Vidéos avec les rushes et Khadidja** : ne publier aucune version actuelle (toutes sous 70/100). Pour les améliorer, attendu du client : prix
    et contenu exact du coffret (parfum 100 ml, 2 sprays, 1 porte-clés ?) et 10 s filmées à la lumière du jour
    (vérification du flacon, puis un spray). Khadidja v5 : à refaire.
-2. **Teriaq (Lattafa)** : pas de publication avant sa mise en vente sur le site (prix, stock et photo attendus).
-3. **Fiches Google / Bing / Apple** (voir « Visibilité ») ; attendu de la boutique : repère précis à Jonquet, visites
+3. **Teriaq (Lattafa)** : pas de publication avant sa mise en vente sur le site (prix, stock et photo attendus).
+4. **Fiches Google / Bing / Apple** (voir « Visibilité ») ; attendu de la boutique : repère précis à Jonquet, visites
    possibles ou non, Instagram officiel, photos de la devanture ; puis GPS et lien Maps dans `LOCAL_INFO`.
-4. **Le 7/01/2027** : retrait des visuels de fêtes (`retrait-fetes-2027.md`). Affiches « Bonne année » : prêtes
+5. **Le 7/01/2027** : retrait des visuels de fêtes (`retrait-fetes-2027.md`). Affiches « Bonne année » : prêtes
    côté client.
-5. **Vitesse** : remesurer l'affichage principal de l'accueil (1,8 à 6,7 s selon l'essai, objectif 2,5 s) ; vérifier en
+6. **Vitesse** : remesurer l'affichage principal de l'accueil (1,8 à 6,7 s selon l'essai, objectif 2,5 s) ; vérifier en
    ligne la bannière cookies sur la fiche produit et sur ordinateur.
 
 **Règles pour la suite**
@@ -318,6 +357,8 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   actif. → **semaine du 21/12** : Khadidja crée/valide **Google Business Profile**, **Bing Places**, Apple Business Connect (code envoyé
   à la boutique), puis demande des avis Google ; publier les vidéos partout avec « Al Kareem Parfumerie » dans le
   titre ; tester chaque mois les mêmes questions dans ChatGPT, Gemini et Google.
+- Vérifié le 25/12 (« acheter parfum cotonou ») : site 1er résultat **web**, mais la carte Google avec trois autres
+  parfumeries s'affiche au-dessus → la fiche Google de la boutique reste la priorité.
 - Vérifier dans quelques semaines que le logo carré s'affiche dans Google et Bing.
 
 **Autres**
@@ -341,5 +382,9 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 - Corrections de données en base (avec accord) : coquille « profuits » dans une légende de preuve
   (`authenticity_proofs`, accord donné, pas encore corrigée), noms en
   minuscules (« Intense man by fragrance world », « Eternal vanille »).
-- PR #22 (page `/fetes`) toujours ouverte au 24/12 ; fermeture conseillée, à décider par le client.
+- Projet séparé d'Al Kareem : vidéos motion design pour 10 sociétés du Bénin, liste et idées dans
+  `Downloads/Motion-Benin` (hors dépôt, ne pas nommer ces sociétés ici). Mention « Concept non officiel », faits publiés
+  seulement, aucun contact ni publication sans l'accord du client.
+- Dépôt GitHub : le client envisage de le passer en privé (travail sensible) ; non fait, à décider par lui.
+- PR #22 (page `/fetes`) toujours ouverte au 25/12 ; fermeture conseillée, à décider par le client.
 - Règle de limitation de débit dans le pare-feu Vercel ; déconnecter GitHub dans Lovable.
