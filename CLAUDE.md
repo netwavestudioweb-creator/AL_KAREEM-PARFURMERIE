@@ -134,11 +134,16 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 - Les secrets GitHub sont ajoutés par le client lui-même (Claude Code bloque leur écriture).
 - Previews Vercel : clé Supabase refusée (constaté le 22/12) → tester en local les pages qui lisent la base.
 - Dépôt **public** : ne jamais écrire ici de montants de prestation, de mots de passe ni de clés.
-- Dossier de travail : le clone principal est sur `feat/refonte-2027-prototypes` avec des fichiers non commités
-  (prototypes 2027, migration `least_privilege_grants`) : ne pas y toucher. Travailler dans un
-  worktree séparé créé depuis `origin/main` : `../alkareem-seo` (SEO), `.claude/worktrees/seo-lot-4-ddaefb` (lot 4),
-  `alkareem-fetes/` (fêtes, port 3002 ; dossier déplacé dans le clone principal, git le croit « prunable » :
-  ne pas lancer `git worktree prune`).
+- Dossier de travail : tout a été rangé sur le disque D le 26/12 (index : `D:\PROJETS_PC\00_INDEX.md`). Clone principal :
+  `D:\PROJETS_PC\01_CLIENTS\Al_Kareem\alkareem-scents-connect-main`, sur `feat/refonte-2027-prototypes` avec des fichiers
+  non commités (prototypes 2027, migration `least_privilege_grants`) : ne pas y toucher. Travailler dans un worktree
+  séparé créé depuis `origin/main`. Existants : `../alkareem-seo` (SEO), `.claude/worktrees/seo-lot-4-ddaefb` (lot 4),
+  `alkareem-fetes/` (fêtes, port 3002 ; git le croit « prunable » : ne pas lancer `git worktree prune`).
+  Vidéos : `../AlKareem-videos-voix-2026-12-22`. Recherches : `D:\PROJETS_PC\02_NETWAVE\Motion-Benin`.
+  Les anciens chemins dans `Downloads` sont des raccourcis vers D : **ne pas les supprimer**.
+- **Google Drive du client** : les livrables y sont rangés, en privé, dans le dossier `al-kareem` (un sous-dossier daté
+  par travail, avec son propre `CLAUDE.md`). Le lire avant de reprendre une affiche ou une vidéo : une partie du travail
+  est faite dans d'autres conversations, sans trace dans ce dépôt.
 - Vérifier un changement visible : Playwright en Python (déjà installé) sur `localhost:3002` puis sur le site
   en ligne, à 320/360/375/390/412/1280 px.
 - Toujours répondre au client en français simple.
@@ -204,20 +209,29 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
 - **Point de départ : le skill `pub-motion-3d`** (`~/.claude/skills/pub-motion-3d/`, sur le PC du client, hors dépôt) :
   modèle, exemples, recettes, pièges, voix et son, études TikTok et mondiales. Tout est calculé image par image
   (`window.seek(t)`, Chrome sans fenêtre, puis ffmpeg), 1080×1920 à 30 images/s ; musique et bruitages par script.
-- **Deux familles** : la **3D** (three.js), jugée « sublime » par le client, et **dix styles 2D** (canvas), bien plus
+- **Choix du client (25/12) : la 3D reste la meilleure ; les dix styles 2D ne lui ont pas plu.** Ne plus les proposer.
+- Pour mémoire, deux familles : la **3D** (three.js), jugée « sublime », et **dix styles 2D** (canvas), bien plus
   légers (22 à 71 s de calcul pour 10 s de vidéo). Le 25/12, le client a demandé d'arrêter la 3D après « 5 Lattafa » et
   « 12 h 46 » et de tester un autre style.
 - **Les dix styles 2D** (`exemples/styles-2d/` du skill) : 1 affiche, 2 papier découpé, 3 mots qui bougent, 4 un seul
-  trait, 5 collage photo, 6 lumière, 7 particules, 8 ville miniature, 9 zoom infini, 10 dessin animé. Avis de Claude :
-  5 d'abord (vraie photo du flacon), puis 10 (histoire), puis 6 (luxe, mais il faut une photo plus grande).
+  trait, 5 collage photo, 6 lumière, 7 particules, 8 ville miniature, 9 zoom infini, 10 dessin animé.
 - **Voix** : féminine, « Cleo » (Google AI Studio), jamais mélangée avec celle de Khadidja. Claude ne peut pas écouter :
   vérifier par transcription, puis faire écouter les noms des parfums au client.
+  Les films du 27 et du 28/12 sont sans voix ; le client ne veut pas d'ElevenLabs.
+- **Style voulu (26–28/12)** : rendu de vrai studio de montage. Pas de personnage, de main ni de corps en 3D ; objets
+  réalistes en 3D acceptés. **Pas de violet** dans le décor (affiche violette refusée le 26/12). Quand il envoie une pub
+  modèle, suivre vraiment son déroulé, avec seulement Al Kareem et ses éléments, sans rien prendre à l'autre marque.
+- **Modèles retenus** : pub Harmony Candles (@tonytuyisenge) et film d'essai « Amazon » de @alianimator6 (qui n'est pas
+  d'Amazon). Principe commun : un seul objet suivi, une forme qui devient la suivante sans coupure, textes de 2 à 6 mots,
+  musique d'abord, images fixes de toutes les scènes avant d'animer. Études dans `references/` du skill.
+- **Méthode de tri du client** : 10 idées, puis 5, puis 3, puis un jugement final (scénarios : 10, 5, 4, 2, 1 juge).
 - **Demandes du client** : pas de sous-titres ni d'ondes audio à l'écran ; vrais écrans et vrais boutons du site, jamais
   un bouton inventé ; vrais produits, prix et stock revérifiés sur le site ; il veut voir la vidéo **entière** avant de
   valider un scénario ; pas de personnages figés.
 - S'inspirer d'autres vidéos (rythme, idée, transition) sans copier leurs images, leur son ni leur texte.
-- **Le PC a 8 Go de mémoire** : un seul calcul lourd à la fois, aucun test pendant un rendu. Blender écarté (trop lourd
-  pour ce PC) ; Cavalry (gratuit) reste à essayer.
+- **Le PC a 8 Go de mémoire** : un seul calcul lourd à la fois, aucun test pendant un rendu. Blender écarté sur ce PC
+  (trop lourd) ; les films des 27 et 28/12 ont été calculés ailleurs avec `bpy` (Blender en Python),
+  1 h 10 à 1 h 20 chacun. Cavalry (gratuit) reste à essayer.
 - Livraison : viser −14 LUFS et des crêtes sous −1 dBFS, contrôler une planche d'images, garder une copie légère pour
   WhatsApp (`legeres/`).
 
@@ -310,16 +324,37 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
     `C:\Users\HP\Downloads\Motion-Benin` (`CE-QUE-J-AI-APPRIS.md`, `MOTION-DESIGN-DANS-LE-MONDE.md`) et dans le skill.
     Dix exemples de 10 s, un par style 2D, avec Asad Zanzibar : `styles-10s/01-affiche.mp4` à `10-dessin-anime.mp4`
     (musique et bruitages, sans voix, non notés).
+21. **25–26/12/2026 (études TikTok)** : 6 comptes épluchés, 1 422 publications listées avec leurs vues (la liste de
+    @yass.views refusée par TikTok), 38 vidéos regardées en images. Rapports : `APRES-LA-3D.md` et
+    `SCENARIOS-NOUVEL-AN-2027.md` dans `Motion-Benin`, études dans `references/` du skill. Scénarios Nouvel An, notes de
+    Claude et d'un juge Claude (pas de jury externe) : « Le vœu copié-collé » (Ameerat Al Arab) 85, « Combien de bras ? »
+    (Hayaati) 76,5, « Quatre caractères » (coffret Asad) 73, « Le géant de Jonquet » (Khamrah) 72.
+22. **26/12/2026 (affiches coffret Asad)** : affiche violette refusée, puis 3 pistes sans violet (« Qu'y a-t-il dedans ? »,
+    « Quatre couleurs », « Asad, ça veut dire lion ») dans le Drive (`3-pistes-coffret-asad-26-12`) ; aucun choix noté.
+    Fiche du site : 20 000 F, 4 flacons de 25 ml (Asad, Bourbon, Zanzibar, Elixir) ; le « 100 ml » est le total.
+    Référencement relevé ce jour-là : 2e sur « parfumerie cotonou », 3e sur « parfum cotonou », toujours absent de la carte.
+23. **27–28/12/2026 (trois films 3D, sans voix, non notés, non publiés d'après leurs mémos)**, copies dans `Downloads` et dans le Drive :
+    `pub-coffret-asad-al-kareem.mp4` (20 s, « Dans ce coffret, 4 lions. », sans date à l'écran, donc utilisable après le
+    Nouvel An) ; `film-essai-al-kareem.mp4` (23,75 s, du téléphone au colis, Rouge Tobacco 10 000 F), jugé trop loin de la
+    pub modèle ; `film-essai-2-al-kareem.mp4` (28,75 s, 2e version, plus proche du modèle ; version légère :
+    `film-al-kareem-2-facile-a-ouvrir.mp4`). Les deux derniers portent la mention « FILM D'ESSAI ».
 
 ## Reste à faire / idées
 
-**En cours (état au 25/12/2026)**
+**En cours (état au 29/12/2026)**
 
-1. **Motion design** : le client choisit un des dix styles 2D → en faire une vraie pub Al Kareem avec la voix Cleo.
-   « 5 Lattafa » et « 12 h 46 » : à faire noter (Gemini, Arena, où elles peuvent devenir publiques : accord à demander),
-   puis à publier **avant le 6 janvier** si > 70/100 et avec son accord ; revérifier ce jour-là prix, stock et position
-   Google. Autres idées proposées : « Il est entré, tout le monde s'est retourné », « La lumière fait le parfum »,
+1. **Pub coffret Asad (la plus utile maintenant)** : avant de publier, la boutique confirme stock, prix et délai ; une
+   personne écoute le son (seulement mesuré) ; le client dit oui et choisit les comptes. Photos d'origine à demander
+   (celles du site font 506 à 775 px de large). Affiche du coffret : le client choisit une des 3 pistes.
+   **Film d'essai 2** : avis du client et de la boutique attendu ; le colis ivoire, son sceau et la porte sont inventés →
+   montrer le vrai emballage ; ne retirer « FILM D'ESSAI » qu'après leur accord.
+   « 5 Lattafa » et « 12 h 46 » : non notées, non publiées ; leurs vœux de fêtes les limitent au 6 janvier.
+   Autres idées déjà proposées : « Il est entré, tout le monde s'est retourné », « La lumière fait le parfum »,
    « Ça sent quoi ? », « Lequel est pour vous ? », « Avant d'arriver chez vous », « Le parfum du moment ».
+   Pour toute vidéo : jury externe (Gemini, Arena, où elle peut devenir publique : accord à demander), note > 70/100,
+   accord explicite, prix et stock revérifiés le jour même.
+   Skills de Charlie Hills (`reference-to-motion`, `motion-brief-writer`, `reel-export`) : accord du client pour le 29/12,
+   marche à suivre dans le Drive ; pas encore installés le 29/12 au matin.
 2. **Vidéos avec les rushes et Khadidja** : ne publier aucune version actuelle (toutes sous 70/100). Pour les améliorer, attendu du client : prix
    et contenu exact du coffret (parfum 100 ml, 2 sprays, 1 porte-clés ?) et 10 s filmées à la lumière du jour
    (vérification du flacon, puis un spray). Khadidja v5 : à refaire.
@@ -347,6 +382,7 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   de nommer le produit.
 - Affiche « femme au cadeau » (`TAFF 11-12-26/finales/`) : montre Ophylia (Fragrance World), à éviter avec un message
   sur la contrefaçon.
+- Transcription (faster-whisper) : modèles `base` et `small` incomplets sur le PC au 26/12, à retélécharger avant usage.
 - Drive « Sauvegarde Claude » : 3 scripts UGC (personne filmée + accord écrit) et 3 motion (sans tournage) ; à passer
   au « vous » et à nettoyer de « 100 % authentiques ». Les vidéos du 22/12 n'y sont pas (trop lourdes).
 
@@ -386,5 +422,5 @@ Au fur et à mesure que la base principale évolue (nouveaux parfums, changement
   `Downloads/Motion-Benin` (hors dépôt, ne pas nommer ces sociétés ici). Mention « Concept non officiel », faits publiés
   seulement, aucun contact ni publication sans l'accord du client.
 - Dépôt GitHub : le client envisage de le passer en privé (travail sensible) ; non fait, à décider par lui.
-- PR #22 (page `/fetes`) toujours ouverte au 25/12 ; fermeture conseillée, à décider par le client.
+- PR #22 (page `/fetes`) toujours ouverte au 29/12 ; fermeture conseillée, à décider par le client.
 - Règle de limitation de débit dans le pare-feu Vercel ; déconnecter GitHub dans Lovable.
